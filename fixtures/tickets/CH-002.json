@@ -1,0 +1,44 @@
+{
+  "ticket_id": "CH-002",
+  "title": "Quantidade faturada maior que a recebida",
+  "process": "MM-IV",
+  "subprocess": "MM-IV-LIV",
+  "module": "MM",
+  "classification": "in_scope",
+  "status": "complete",
+  "primary_message_id": "CH-002-MSG-001",
+  "messages": [
+    {"id": "CH-002-MSG-001", "author": "Carlos Lima", "role": "requester", "created_at": "2026-09-14T10:18:00-03:00", "body": "O pedido 4500012346 tem 1.000 unidades, mas só 800 foram recebidas. A fatura tenta cobrar 1.000 unidades.", "quoted": false, "attachments_ids": []},
+    {"id": "CH-002-MSG-002", "author": "Carlos Lima", "role": "requester", "created_at": "2026-09-14T10:21:00-03:00", "body": "Anexo a captura da tela com as quantidades exibidas no pedido, no recebimento e na fatura.", "quoted": false, "attachments_ids": ["CH-002-ATT-001"]},
+    {"id": "CH-002-MSG-003", "author": "Sistema ITSM", "role": "system", "created_at": "2026-09-14T10:22:00-03:00", "body": "Anexo tela-quantidades.png recebido.", "quoted": false, "attachments_ids": []},
+    {"id": "CH-002-MSG-004", "author": "Ana Souza", "role": "consultant", "created_at": "2026-09-14T10:30:00-03:00", "body": "Recebi a captura. Vou comparar as quantidades pedida, recebida e faturada no histórico do pedido.", "quoted": false, "visibility": "internal", "attachments_ids": []},
+    {"id": "CH-002-MSG-005", "author": "Sistema ITSM", "role": "system", "created_at": "2026-09-14T10:31:00-03:00", "body": "O histórico do pedido foi disponibilizado para a análise do chamado.", "quoted": false, "attachments_ids": []},
+    {"id": "CH-002-MSG-006", "author": "Ana Souza", "role": "consultant", "created_at": "2026-09-14T10:35:00-03:00", "body": "A diferença entre recebimento e faturamento será validada com o Almoxarifado e Contas a Pagar.", "quoted": false, "visibility": "public", "attachments_ids": []}
+  ],
+  "attachments": [
+    {"id": "CH-002-ATT-001", "name": "tela-quantidades.png", "type": "image/png", "size_bytes": 24576, "origin": "Solicitante", "message_id": "CH-002-MSG-002", "preview": "Captura com pedido 4500012346, recebimento parcial e fatura bloqueada.", "extracted_text": "Captura de tela — MIRO/MIGO\nPedido: 4500012346 / item 00010\nQuantidade do pedido: 1.000 UN\nEntrada de mercadoria: 800 UN (status parcial)\nQuantidade da fatura 5105600124: 1.000 UN\nMoeda: BRL\nStatus: bloqueada por divergência de quantidade"}
+  ],
+  "native_fields": {"urgency": "Média", "item": "Divergência de quantidade"},
+  "release": "S/4HANA [VERIFICAR]",
+  "requester_text": "O pedido 4500012346 tem 1.000 unidades, mas só 800 foram recebidas. A fatura tenta cobrar 1.000 unidades.",
+  "extraction": {
+    "transaction": "MIRO",
+    "object": "MIGO",
+    "purchase_order": "4500012346",
+    "invoice_document": "5105600124",
+    "currency": "BRL",
+    "canonical_symptom": "invoice_quantity_variance",
+    "ordered_quantity": 1000,
+    "goods_receipt_quantity": 800,
+    "invoiced_quantity": 1000,
+    "discriminators": {
+      "purchase_order": "4500012346",
+      "invoice": "5105600124",
+      "goods_receipt_status": "partial",
+      "currency": "BRL",
+      "gr_based_iv": "yes"
+    }
+  },
+  "expected_human_actor": "consultor MM-IV; almoxarifado e Contas a Pagar",
+  "tool_requests": ["get_purchase_order", "get_supplier_invoice"]
+}

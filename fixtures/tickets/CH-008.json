@@ -1,0 +1,34 @@
+{
+  "ticket_id": "CH-008",
+  "title": "Minha fatura não sai",
+  "process": "MM-IV",
+  "subprocess": "MM-IV-LIV",
+  "module": "MM",
+  "classification": "in_scope",
+  "status": "complete",
+  "primary_message_id": "CH-008-MSG-001",
+  "messages": [
+    {"id": "CH-008-MSG-001", "author": "Beatriz Martins", "role": "requester", "created_at": "2026-09-14T15:01:00-03:00", "body": "Minha fatura não sai.", "quoted": false, "attachments_ids": []},
+    {"id": "CH-008-MSG-002", "author": "Ana Souza", "role": "consultant", "created_at": "2026-09-14T15:09:00-03:00", "body": "Informe o número do pedido ou da fatura e anexe a mensagem apresentada pelo SAP.", "quoted": false, "attachments_ids": []},
+    {"id": "CH-008-MSG-003", "author": "Beatriz Martins", "role": "requester", "created_at": "2026-09-14T15:21:00-03:00", "body": "É a fatura 5105600123. Segue o arquivo com a mensagem apresentada.", "quoted": false, "attachments_ids": ["CH-008-ATT-001"]}
+  ],
+  "attachments": [
+    {"id": "CH-008-ATT-001", "name": "evidencia-fatura.txt", "type": "text/plain", "size_bytes": 842, "origin": "E-mail", "message_id": "CH-008-MSG-003", "preview": "Fatura 5105600123 não processada; mensagem técnica não informada.", "extracted_text": "Fatura 5105600123 não processada; mensagem técnica não informada no arquivo."}
+  ],
+  "native_fields": {"urgency": "Média", "item": "Fatura de fornecedor", "mailbox": "Contas a Pagar"},
+  "release": "não determinado",
+  "requester_text": "Minha fatura não sai.",
+  "extraction": {
+    "transaction": "não determinado",
+    "object": "não determinado",
+    "purchase_order": "não determinado",
+    "invoice_document": "5105600123",
+    "currency": "não determinado",
+    "canonical_symptom": "não determinado",
+    "message_literal": "não informado",
+    "discriminators": {}
+  },
+  "missing_required": ["purchase_order ou invoice_document"],
+  "expected_human_actor": "solicitante",
+  "tool_requests": []
+}

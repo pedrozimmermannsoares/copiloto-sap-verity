@@ -1,0 +1,19 @@
+{
+  "replay_version": "replay-mmiv@1.0.0",
+  "case_id": "CH-003",
+  "extraction": {
+    "schema_version": "extraction@1.0.0", "ticket_id": "CH-003", "system": "SAP S/4HANA (simulado)", "release": "S/4HANA [VERIFICAR release]", "transaction": "MIRO / ME23N", "po": "4500012347", "po_item": "não determinado", "gr_doc": "não determinado", "invoice_doc": "5105600125", "invoice_ref": "não determinado", "vendor_masked": "[FORNECEDOR_MASCARADO]", "message_text": "MIRO não aceita item sem entrada de mercadoria", "currency": "BRL", "po_type": "pedido padrão", "gr_based_iv": "yes", "impact": "item não pode ser faturado", "urgency": "normal", "scope": "MM-IV", "canonical_problem": "faturamento condicionado à entrada de mercadoria", "retrieval_query": "MM-IV MIRO ME23N GR-based IV sem MIGO", "discriminadores": {"tolerance_key": "não aplicável", "po_type": "standard", "gr_based_iv": "yes", "goods_receipt_status": "none", "invoice_currency": "BRL", "release_status": "não determinado"}, "missing": [], "extraction_notes": ["O relato vincula a rejeição à ausência de entrada de mercadoria; confirmar o fato no SAP."]
+  },
+  "draft": {
+    "schema_version": "draft@1.0.0", "ticket_id": "CH-003",
+    "fatos": [{"texto": "O pedido informado é 4500012347 e o item é relatado como sem entrada de mercadoria.", "fonte_ids": ["FIXTURE-CH-003"]}],
+    "hipoteses": [{"ordem": 1, "texto": "Se a verificação baseada em entrada estiver ativa, a ausência de recebimento pode impedir o faturamento do item.", "fonte_ids": ["FIXTURE-CH-003", "KB-IV-007"]}],
+    "verificacoes": [{"texto": "Conferir no pedido se a verificação baseada em entrada está ativa e consultar o histórico de recebimentos.", "ator": "Consultor MM", "fonte_ids": ["FIXTURE-CH-003", "KB-IV-007"], "requer_acao_humana": true}, {"texto": "Confirmar com o almoxarifado se a mercadoria foi recebida e o registro está pendente.", "ator": "Almoxarifado", "fonte_ids": ["KB-IV-007"], "requer_acao_humana": true}],
+    "nao_fazer": ["Não lançar uma entrada de mercadoria fictícia nem contornar a verificação do item."],
+    "acoes_humanas": [{"acao": "Reatribuir para validação do fato de recebimento e decidir o fluxo correto.", "ator": "Consultor MM / Almoxarifado", "motivo": "A ausência de recebimento é um fato operacional que precisa de confirmação humana.", "requer_autorizacao": true}],
+    "fontes": [{"id": "FIXTURE-CH-003", "tipo": "fixture", "titulo": "Dados simulados do chamado CH-003", "trecho": "Pedido 4500012347; item sem entrada de mercadoria no cenário."}, {"id": "KB-IV-007", "tipo": "kb", "titulo": "Verificação baseada em entrada de mercadoria", "trecho": "A conferência deve considerar a condição do item e o histórico de recebimentos."}],
+    "confianca": {"fonte": 25, "discriminadores": 19, "fatos": 20, "total": 64, "rotulo": "media"},
+    "resposta_ao_solicitante": "O item parece depender de uma entrada de mercadoria antes do faturamento. O consultor vai confirmar essa condição e o histórico de recebimento; nenhum lançamento será feito no SAP.",
+    "nota_interna": "Caso requer validação humana do almoxarifado. Faltam número da fatura, moeda, tipo e item do pedido; não inferir."
+  }
+}

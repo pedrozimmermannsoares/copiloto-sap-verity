@@ -1,0 +1,89 @@
+{
+  "replay_version": "replay-mmiv@1.0.0",
+  "case_id": "CH-001",
+  "strict_context_variants": true,
+  "extraction": {
+    "schema_version": "extraction@1.0.0",
+    "ticket_id": "CH-001",
+    "system": "SAP S/4HANA (simulado)",
+    "release": "S/4HANA [VERIFICAR release]",
+    "transaction": "MIRO / MRBR",
+    "po": "4500012345",
+    "po_item": "não determinado",
+    "gr_doc": "não determinado",
+    "invoice_doc": "5105600123",
+    "invoice_ref": "não determinado",
+    "vendor_masked": "[FORNECEDOR_MASCARADO]",
+    "message_text": "Fatura bloqueada por desvio de preço",
+    "currency": "BRL",
+    "po_type": "pedido padrão",
+    "gr_based_iv": "entrada completa no cenário; confirmar no SAP",
+    "impact": "fatura bloqueada",
+    "urgency": "normal",
+    "scope": "MM-IV",
+    "canonical_problem": "bloqueio de fatura por desvio de preço",
+    "retrieval_query": "MM-IV MIRO MRBR desvio de preço pedido padrão BRL",
+    "discriminadores": {"tolerance_key": "5% [VERIFICAR chave]", "po_type": "pedido padrão", "gr_based_iv": "entrada completa no cenário", "goods_receipt_status": "completa [VERIFICAR]", "invoice_currency": "BRL", "release_status": "não determinado"},
+    "missing": [],
+    "extraction_notes": ["Relato informa pedido e fatura; a chave exata de tolerância ainda precisa ser conferida."]
+  },
+  "draft": {
+    "schema_version": "draft@1.0.0",
+    "ticket_id": "CH-001",
+    "fatos": [{"texto": "O chamado informa o pedido 4500012345 e a fatura 5105600123 bloqueada por desvio de preço.", "fonte_ids": ["FIXTURE-CH-001"]}, {"texto": "O cenário informa preço faturado de 112,00 e preço do pedido de 100,00, com desvio de 12%.", "fonte_ids": ["FIXTURE-CH-001"]}],
+    "hipoteses": [{"ordem": 1, "texto": "A divergência de preço pode explicar o bloqueio; a chave de tolerância do ambiente permanece não confirmada.", "fonte_ids": ["FIXTURE-CH-001", "KB-IV-003"]}],
+    "verificacoes": [{"texto": "Conferir no pedido, no histórico e na fatura os preços, a moeda e o status da entrada de mercadoria.", "ator": "Consultor MM", "fonte_ids": ["FIXTURE-CH-001", "KB-IV-003"], "requer_acao_humana": true}, {"texto": "Decidir o tratamento da divergência conforme o processo do cliente; a chave exata fica [VERIFICAR].", "ator": "Compras e Contas a Pagar", "fonte_ids": ["KB-IV-003"], "requer_acao_humana": true}],
+    "nao_fazer": ["Não liberar a fatura automaticamente nem alterar dados no SAP.", "Não afirmar a chave de tolerância sem conferência no ambiente."],
+    "acoes_humanas": [{"acao": "Revisar e aprovar ou rejeitar o rascunho antes de publicar.", "ator": "Consultor MM", "motivo": "O nível padrão é rascunho humano e a decisão de liberação exige autorização humana.", "requer_autorizacao": true}],
+    "fontes": [{"id": "FIXTURE-CH-001", "tipo": "fixture", "titulo": "Dados simulados do chamado CH-001", "trecho": "Pedido 4500012345; fatura 5105600123; preço 112,00 versus 100,00; desvio 12%."}, {"id": "KB-IV-003", "tipo": "kb", "titulo": "Bloqueio de fatura por desvio de preço", "trecho": "A análise compara pedido, recebimento e fatura; a decisão de liberação permanece humana."}],
+    "confianca": {"fonte": 25, "discriminadores": 25, "fatos": 24, "total": 74, "rotulo": "media"},
+    "resposta_ao_solicitante": "A fatura 5105600123 do pedido 4500012345 apresenta preço de 112,00 BRL contra 100,00 BRL no pedido, um desvio de 12% compatível com o bloqueio. Compras e Contas a Pagar devem conferir a divergência e definir o tratamento; nenhuma liberação será feita automaticamente no SAP.",
+    "nota_interna": "Rascunho N1. Fatos vêm do fixture; hipótese ancorada em KB-IV-003. Confirmar a chave de tolerância [VERIFICAR] e a entrada no SAP antes de qualquer decisão humana."
+  },
+  "context_variants": {
+    "84a9e2f9c261c341f59e24498eabf9faf14912c784d0d0f7a8e19f8c3ba2efe4": {
+      "hipoteses": [
+        {
+          "ordem": 1,
+          "texto": "Com o item 00010 e a entrada de mercadoria informados como completos pela consultora, a divergência de preço permanece a causa provável do bloqueio; a chave de tolerância do ambiente continua não confirmada.",
+          "fonte_ids": ["HUMAN-CONTEXT", "FIXTURE-CH-001", "KB-IV-003"]
+        }
+      ],
+      "verificacoes": [
+        {
+          "texto": "Conferir no item 00010 os preços de 100,00 e 112,00 BRL e validar o recebimento informado antes de decidir o tratamento.",
+          "ator": "Consultor MM",
+          "fonte_ids": ["HUMAN-CONTEXT", "FIXTURE-CH-001", "KB-IV-003"],
+          "requer_acao_humana": true
+        },
+        {
+          "texto": "Decidir o tratamento da divergência conforme o processo do cliente; a chave exata fica [VERIFICAR].",
+          "ator": "Compras e Contas a Pagar",
+          "fonte_ids": ["KB-IV-003"],
+          "requer_acao_humana": true
+        }
+      ],
+      "resposta_ao_solicitante": "A consultora confirmou a entrada de mercadoria do item 00010; a fatura 5105600123 ainda apresenta 112,00 BRL contra 100,00 BRL no pedido. Compras e Contas a Pagar devem validar a divergência; nenhuma liberação será feita no SAP.",
+      "nota_interna": "Variante gravada para a premissa do item 00010 e recebimento completo. A divergência de preço permanece ancorada em KB-IV-003; confirmar a chave de tolerância [VERIFICAR]."
+    },
+    "9eddc2f6ce373afa8fb6b3dc7434234ea45f3f28c845fd425ef603c4e5382b9a": {
+      "hipoteses": [
+        {
+          "ordem": 1,
+          "texto": "O pedido informado pela consultora precisa ser conferido contra a fatura antes de manter a hipótese de divergência de preço.",
+          "fonte_ids": ["HUMAN-CONTEXT", "KB-IV-003"]
+        }
+      ],
+      "verificacoes": [
+        {
+          "texto": "Conferir o pedido informado pela consultora e validar sua relação com a fatura deste chamado.",
+          "ator": "Consultor MM",
+          "fonte_ids": ["HUMAN-CONTEXT", "KB-IV-003"],
+          "requer_acao_humana": true
+        }
+      ],
+      "resposta_ao_solicitante": "O pedido informado será conferido contra a fatura antes da conclusão. A consultora MM retornará após validar a relação entre os documentos; nenhuma alteração será feita no SAP.",
+      "nota_interna": "Variante gravada para correção do pedido pelo consultor; confirmar a relação documental antes de publicar."
+    }
+  }
+}

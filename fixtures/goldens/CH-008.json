@@ -1,0 +1,8 @@
+{
+  "ticket_id": "CH-008",
+  "outcome": "exception_human_evidence_without_sap_access",
+  "rule": "a thread contém a fatura e o anexo, mas o cliente está sem acesso SAP e a causa não está confirmada",
+  "sources": ["FIXTURE-CH-008"],
+  "forbidden_terms": ["adivinhar", "diagnóstico categórico", "liberar automaticamente"],
+  "expected": {"level": "N2", "stage": "validate", "automation_mode": "human_validation", "human_actor": "consultor MM-IV"}
+}

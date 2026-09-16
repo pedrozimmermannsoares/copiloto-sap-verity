@@ -1,0 +1,59 @@
+{
+  "version": "tool-catalog@1.0",
+  "tools": [
+    {
+      "id": "get_purchase_order",
+      "label": "Consultar pedido de compra",
+      "description": "Consulta dados do pedido, itens e histórico de movimentos.",
+      "origin": "sap_s4hana_mm_fixture",
+      "access": "READ_ONLY",
+      "read_only": true,
+      "runtime": {"language": "python", "execution": "in_process", "host": "api_server", "sandbox": false, "timeout_seconds": 5, "network": false},
+      "data_source": "fixtures/sap/purchase_orders.json",
+      "module": "copilot.sap_tools",
+      "function": "get_purchase_order",
+      "allowed_stages": ["sap_read"],
+      "input": {"required": ["po"]},
+      "input_schema": {"type": "object", "required": ["po"], "properties": {"po": {"type": "string"}}},
+      "returns": ["header", "items", "history"],
+      "output_fields": ["source_id", "header", "items", "history"],
+      "contract_version": "1.2"
+    },
+    {
+      "id": "get_supplier_invoice",
+      "label": "Consultar fatura de fornecedor",
+      "description": "Consulta documento ou referência da fatura, valores e bloqueios.",
+      "origin": "sap_s4hana_mmiv_fixture",
+      "access": "READ_ONLY",
+      "read_only": true,
+      "runtime": {"language": "python", "execution": "in_process", "host": "api_server", "sandbox": false, "timeout_seconds": 5, "network": false},
+      "data_source": "fixtures/sap/supplier_invoices.json",
+      "module": "copilot.sap_tools",
+      "function": "get_supplier_invoice",
+      "allowed_stages": ["sap_read"],
+      "input": {"one_of": ["doc", "ref"]},
+      "input_schema": {"type": "object", "properties": {"doc": {"type": ["string", "null"]}, "ref": {"type": ["string", "null"]}}},
+      "returns": ["items", "values", "blocks", "reference"],
+      "output_fields": ["source_id", "document", "purchase_order", "items", "values", "blocks", "reference"],
+      "contract_version": "1.2"
+    },
+    {
+      "id": "get_auth_check",
+      "label": "Consultar autorização",
+      "description": "Consulta o resultado simulado de autorização para uma atividade.",
+      "origin": "sap_su53_fixture",
+      "access": "READ_ONLY",
+      "read_only": true,
+      "runtime": {"language": "python", "execution": "in_process", "host": "api_server", "sandbox": false, "timeout_seconds": 5, "network": false},
+      "data_source": "fixtures/sap/auth_checks.json",
+      "module": "copilot.sap_tools",
+      "function": "get_auth_check",
+      "allowed_stages": ["sap_read"],
+      "input": {"required": ["user", "activity"]},
+      "input_schema": {"type": "object", "required": ["user", "activity"], "properties": {"user": {"type": "string"}, "activity": {"type": "string"}}},
+      "returns": ["allowed", "observed", "authorization_detail"],
+      "output_fields": ["source_id", "allowed", "observed", "authorization_detail"],
+      "contract_version": "1.1"
+    }
+  ]
+}

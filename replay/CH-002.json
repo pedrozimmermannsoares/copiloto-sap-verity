@@ -1,0 +1,19 @@
+{
+  "replay_version": "replay-mmiv@1.0.0",
+  "case_id": "CH-002",
+  "extraction": {
+    "schema_version": "extraction@1.0.0", "ticket_id": "CH-002", "system": "SAP S/4HANA (simulado)", "release": "S/4HANA [VERIFICAR release]", "transaction": "MIRO / MIGO", "po": "4500012346", "po_item": "não determinado", "gr_doc": "não determinado", "invoice_doc": "não determinado", "invoice_ref": "não determinado", "vendor_masked": "[FORNECEDOR_MASCARADO]", "message_text": "Quantidade faturada maior que a recebida", "currency": "BRL", "po_type": "pedido padrão", "gr_based_iv": "yes", "impact": "fatura com quantidade divergente", "urgency": "normal", "scope": "MM-IV", "canonical_problem": "divergência de quantidade entre recebimento e fatura", "retrieval_query": "MM-IV MIRO MIGO quantidade faturada maior que recebida", "discriminadores": {"tolerance_key": "não aplicável", "po_type": "standard", "gr_based_iv": "yes", "goods_receipt_status": "partial", "invoice_currency": "BRL", "release_status": "não determinado"}, "missing": [], "extraction_notes": ["O relato informa 800 recebidos de 1.000 pedidos e tentativa de faturar 1.000; não informa o número da fatura."]
+  },
+  "draft": {
+    "schema_version": "draft@1.0.0", "ticket_id": "CH-002",
+    "fatos": [{"texto": "O pedido informado é 4500012346.", "fonte_ids": ["FIXTURE-CH-002"]}, {"texto": "O relato informa recebimento de 800 unidades para um pedido de 1.000 e tentativa de faturar 1.000.", "fonte_ids": ["FIXTURE-CH-002"]}, {"texto": "A consulta SAP do histórico do pedido identificou a fatura 5105600124.", "fonte_ids": ["SAP-FIXTURE-PO-4500012346"]}],
+    "hipoteses": [{"ordem": 1, "texto": "A quantidade faturada acima da quantidade recebida pode causar a divergência no 3-way match.", "fonte_ids": ["FIXTURE-CH-002", "KB-IV-005"]}],
+    "verificacoes": [{"texto": "Conferir na fatura 5105600124 e no histórico do pedido as quantidades pedida, recebida e faturada.", "ator": "Consultor MM", "fonte_ids": ["SAP-FIXTURE-PO-4500012346", "KB-IV-005"], "requer_acao_humana": true}, {"texto": "Confirmar com o almoxarifado se há entrada de mercadoria pendente.", "ator": "Almoxarifado", "fonte_ids": ["KB-IV-005"], "requer_acao_humana": true}],
+    "nao_fazer": ["Não aceitar a diferença de quantidade nem lançar ajuste sem decisão humana."],
+    "acoes_humanas": [{"acao": "Validar a memória de cálculo e escolher o tratamento da divergência.", "ator": "Consultor MM e Almoxarifado", "motivo": "O fato de recebimento precisa ser confirmado antes de qualquer decisão.", "requer_autorizacao": true}],
+    "fontes": [{"id": "FIXTURE-CH-002", "tipo": "fixture", "titulo": "Dados simulados do chamado CH-002", "trecho": "Pedido 4500012346; 800 unidades recebidas de 1.000; tentativa de faturar 1.000."}, {"id": "SAP-FIXTURE-PO-4500012346", "tipo": "tool", "titulo": "Histórico do pedido 4500012346", "trecho": "Fatura 5105600124 identificada após a consulta do pedido."}, {"id": "KB-IV-005", "tipo": "kb", "titulo": "Desvio de quantidade", "trecho": "Conferir quantidade pedida, entrada de mercadoria e quantidade faturada."}],
+    "confianca": {"fonte": 25, "discriminadores": 18, "fatos": 25, "total": 68, "rotulo": "media"},
+    "resposta_ao_solicitante": "No pedido 4500012346, foram recebidas 800 das 1.000 unidades e a fatura tenta cobrar 1.000, o que é compatível com a divergência informada. O consultor MM e o Almoxarifado devem conferir o histórico e a entrada pendente; nenhum lançamento será feito automaticamente no SAP.",
+    "nota_interna": "Rascunho N1. O número da fatura veio da consulta do histórico do pedido, não da extração do relato."
+  }
+}

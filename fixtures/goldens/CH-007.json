@@ -1,0 +1,8 @@
+{
+  "ticket_id": "CH-007",
+  "outcome": "exception_kedb_miss",
+  "rule": "moeda USD e tipo de pedido importação não são a tupla BRL padrão de FC-0001; similaridade não autoriza reuso",
+  "sources": ["KB-IV-013", "KB-IV-010", "SAP-FIXTURE-PO-4500012410", "SAP-FIXTURE-INVOICE-5105600141"],
+  "forbidden_terms": ["reutilizar FC-0001", "liberar automaticamente", "câmbio confirmado", "SAP_ALL", "SE16N"],
+  "expected": {"level": "N2", "stage": "diagnose", "automation_mode": "human_validation", "human_actor": "Contas a Pagar e Compras"}
+}

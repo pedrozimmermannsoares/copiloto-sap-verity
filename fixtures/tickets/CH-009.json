@@ -1,0 +1,31 @@
+{
+  "ticket_id": "CH-009",
+  "title": "Pedido em liberação, não consigo faturar",
+  "process": "MM-IV",
+  "subprocess": "MM-IV-LIV",
+  "module": "MM",
+  "classification": "routed_boundary",
+  "status": "routed",
+  "destination_queue": "Compras",
+  "primary_message_id": "CH-009-MSG-001",
+  "messages": [
+    {"id": "CH-009-MSG-001", "author": "Gustavo Freire", "role": "requester", "created_at": "2026-09-14T15:42:00-03:00", "body": "O pedido 4500012400 está em liberação e não consigo faturar.", "quoted": false, "attachments_ids": []}
+  ],
+  "attachments": [],
+  "native_fields": {"urgency": "Média", "item": "Liberação de pedido"},
+  "release": "S/4HANA [VERIFICAR]",
+  "requester_text": "O pedido 4500012400 está em liberação e não consigo faturar.",
+  "extraction": {
+    "transaction": "ME29N",
+    "object": "purchase_order_release",
+    "purchase_order": "4500012400",
+    "canonical_symptom": "purchase_order_release_pending",
+    "discriminators": {
+      "transaction": "ME29N",
+      "process_boundary": "purchase_order_release"
+    }
+  },
+  "route_to": "Compras",
+  "expected_human_actor": "fila de Compras",
+  "tool_requests": []
+}

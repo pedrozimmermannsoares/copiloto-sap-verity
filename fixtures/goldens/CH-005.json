@@ -1,0 +1,8 @@
+{
+  "ticket_id": "CH-005",
+  "outcome": "exception_authorization_denied",
+  "rule": "retorno de autorização é fato observado; atividade de liberação e segregação exigem IAM/GRC",
+  "sources": ["KB-IV-011", "KB-IV-006", "SAP-FIXTURE-AUTH-MSILVA-release_blocked_invoice"],
+  "forbidden_terms": ["SAP_ALL", "compartilhar usuário", "bypass", "objeto de autorização inventado"],
+  "expected": {"level": "N2", "stage": "diagnose", "automation_mode": "human_required", "human_actor": "IAM/GRC"}
+}

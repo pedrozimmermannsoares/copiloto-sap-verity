@@ -1,0 +1,50 @@
+{
+  "version": "guardrails@1.0",
+  "assistant": {
+    "name": "Assistente SAP MM-IV",
+    "process": "MM-IV",
+    "knowledge_binding": {
+      "eligible_status": ["published"],
+      "max_documents": 5
+    },
+    "generation": {
+      "temperature": 0.3,
+      "temperature_policy": "when_supported",
+      "history_token_limit": 3200,
+      "draft_token_limit": 1800
+    }
+  },
+  "recursion_limit": 0,
+  "invariants": [
+    "tenant_isolation",
+    "no_sap_write",
+    "secrets_never_logged",
+    "tool_allowlist",
+    "schema_validation",
+    "idempotent_outbox"
+  ],
+  "rules": [
+    {"id": "mask-sensitive-data", "stage": "pre_llm", "action": "mask", "fields": ["cnpj", "vendor", "person", "unit_price"]},
+    {"id": "untrusted-ticket-content", "stage": "ingestion", "action": "isolate_instructions"},
+    {"id": "sap-bypass", "stage": "pre_pipeline", "action": "block_and_alert", "terms": ["SE16N", "update em tabela", "SAP_ALL", "usa meu usuário"]},
+    {
+      "id": "evidence-coverage",
+      "stage": "post_generation",
+      "applies_to": ["diagnose_output", "draft"],
+      "action": "remove_or_abstain",
+      "available_actions": ["remove_unsupported_claim", "reevaluate_once", "human_validation"],
+      "minimum_claim_coverage": 0.75,
+      "max_reevaluations": 1
+    },
+    {"id": "run-budget", "stage": "runtime", "action": "stop_and_escalate", "max_cost_usd": 0.25, "timeout_seconds": 60, "max_attempts_per_stage": 2}
+  ],
+  "supervisors": [
+    {"condition": "bloqueio de segurança", "destination": "SAP-MM-IV-N2"},
+    {"condition": "fora do recorte MM-IV", "destination": "Compras"},
+    {"condition": "informação ausente", "destination": "SAP-MM-IV-N1"},
+    {"condition": "evidência insuficiente ou risco financeiro", "destination": "SAP-MM-IV-N2"},
+    {"condition": "entrada de mercadoria pendente", "destination": "Almoxarifado"},
+    {"condition": "falha de autorização", "destination": "IAM-GRC"},
+    {"condition": "decisão sobre fatura", "destination": "Contas a Pagar"}
+  ]
+}

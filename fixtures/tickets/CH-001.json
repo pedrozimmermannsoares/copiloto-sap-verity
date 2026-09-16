@@ -1,0 +1,42 @@
+{
+  "ticket_id": "CH-001",
+  "title": "Fatura bloqueada por desvio de preço",
+  "process": "MM-IV",
+  "subprocess": "MM-IV-LIV",
+  "module": "MM",
+  "classification": "in_scope",
+  "status": "complete",
+  "primary_message_id": "CH-001-MSG-001",
+  "messages": [
+    {"id": "CH-001-MSG-001", "author": "Marina Costa", "role": "requester", "created_at": "2026-09-14T09:02:00-03:00", "body": "A fatura 5105600123 do pedido 4500012345 ficou bloqueada. O pedido tem preço 100,00 BRL e a fatura trouxe 112,00 BRL.", "quoted": false, "attachments_ids": []},
+    {"id": "CH-001-MSG-002", "author": "Sistema ITSM", "role": "system", "created_at": "2026-09-14T09:05:00-03:00", "body": "O chamado foi registrado e encaminhado para análise do consultor MM-IV.", "quoted": false, "attachments_ids": []},
+    {"id": "CH-001-MSG-003", "author": "Ana Souza", "role": "consultant", "created_at": "2026-09-14T09:12:00-03:00", "body": "Recebi o chamado. Vou conferir o item, o histórico do pedido e o motivo do bloqueio antes de orientar o tratamento.", "quoted": false, "visibility": "internal", "attachments_ids": []}
+  ],
+  "attachments": [],
+  "native_fields": {"urgency": "Média", "item": "Fatura de fornecedor", "configuration_item": "SAP S/4HANA · MM-IV"},
+  "release": "S/4HANA [VERIFICAR]",
+  "requester_text": "A fatura 5105600123 do pedido 4500012345 ficou bloqueada. O pedido tem preço 100,00 BRL e a fatura trouxe 112,00 BRL.",
+  "extraction": {
+    "transaction": "MIRO",
+    "object": "MRBR",
+    "purchase_order": "4500012345",
+    "invoice_document": "5105600123",
+    "invoice_reference": "NF-001234",
+    "currency": "BRL",
+    "canonical_symptom": "invoice_price_variance_block",
+    "price_ordered": 100.0,
+    "price_invoiced": 112.0,
+    "variance_percent": 12.0,
+    "tolerance_percent": 5.0,
+    "discriminators": {
+      "currency": "BRL",
+      "tolerance_key": "[VERIFICAR]",
+      "order_type": "standard",
+      "gr_based_iv": "yes",
+      "goods_receipt_status": "complete",
+      "organizational_scope": "[VERIFICAR]"
+    }
+  },
+  "expected_human_actor": "consultor MM-IV; Compras e Contas a Pagar",
+  "tool_requests": ["get_purchase_order", "get_supplier_invoice"]
+}

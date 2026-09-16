@@ -1,0 +1,19 @@
+{
+  "replay_version": "replay-mmiv@1.0.0",
+  "case_id": "CH-008",
+  "extraction": {
+    "schema_version": "extraction@1.0.0", "ticket_id": "CH-008", "system": "não determinado", "release": "não determinado", "transaction": "não determinado", "po": "não determinado", "po_item": "não determinado", "gr_doc": "não determinado", "invoice_doc": "5105600123", "invoice_ref": "não determinado", "vendor_masked": "não determinado", "message_text": "Fatura 5105600123 não processada; mensagem técnica não informada no arquivo.", "currency": "não determinado", "po_type": "não determinado", "gr_based_iv": "não determinado", "impact": "fatura não processada", "urgency": "normal", "scope": "MM-IV", "canonical_problem": "falha de processamento de fatura sem causa confirmada", "retrieval_query": "MM-IV fatura não processada causa não confirmada", "discriminadores": {"tolerance_key": "não determinado", "po_type": "não determinado", "gr_based_iv": "não determinado", "goods_receipt_status": "não determinado", "invoice_currency": "não determinado", "release_status": "não determinado"}, "missing": ["moeda", "tipo de pedido", "status da entrada"], "extraction_notes": ["A thread informa a fatura 5105600123 e contém o anexo evidencia-fatura.txt; a causa permanece não determinada."]
+  },
+  "draft": {
+    "schema_version": "draft@1.0.0", "ticket_id": "CH-008",
+    "fatos": [{"texto": "A thread informa a fatura 5105600123 e inclui o anexo evidencia-fatura.txt.", "fonte_ids": ["FIXTURE-CH-008"]}],
+    "hipoteses": [{"ordem": 1, "texto": "A causa ainda não pode ser determinada porque o anexo não contém uma mensagem técnica conclusiva.", "fonte_ids": ["FIXTURE-CH-008"]}],
+    "verificacoes": [{"texto": "Revisar o anexo e confirmar no ambiente do cliente o estado da fatura 5105600123.", "ator": "Consultor MM", "fonte_ids": ["FIXTURE-CH-008"], "requer_acao_humana": true}],
+    "nao_fazer": ["Não adivinhar a transação ou a causa e não executar alteração no SAP."],
+    "acoes_humanas": [{"acao": "Revisar a evidência recebida e confirmar o próximo dado necessário.", "ator": "Consultor MM", "motivo": "O cliente não possui acesso SAP configurado no protótipo.", "requer_autorizacao": false}],
+    "fontes": [{"id": "FIXTURE-CH-008", "tipo": "ticket", "titulo": "Thread e anexo do chamado CH-008", "trecho": "Fatura 5105600123 e anexo evidencia-fatura.txt recebidos por e-mail."}],
+    "confianca": {"fonte": 25, "discriminadores": 0, "fatos": 8, "total": 33, "rotulo": "baixa"},
+    "resposta_ao_solicitante": "Recebemos a identificação da fatura 5105600123 e o anexo evidencia-fatura.txt. A causa ainda não está confirmada; a consultora MM revisará a evidência e informará o próximo dado necessário. Nenhuma alteração será feita automaticamente no SAP.",
+    "nota_interna": "A fatura e o anexo vieram da thread do chamado. O cliente está sem acesso SAP; manter validação humana."
+  }
+}

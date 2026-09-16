@@ -1,0 +1,49 @@
+{
+  "version": "integrations@1.0",
+  "integrations": [
+    {
+      "id": "servicenow-orion",
+      "platform": "servicenow",
+      "display_name": "ServiceNow · Cliente Orion",
+      "capture": {"mode": "WEBHOOK", "events": ["created", "updated"]},
+      "start_policy": "MANUAL",
+      "runtime_mode": "REPLAY",
+      "automation_outcome": "COPILOT_DRAFT",
+      "pipeline_version": "PIPE-MMIV@4.0",
+      "status": "active"
+    },
+    {
+      "id": "servicenow-finance",
+      "platform": "servicenow",
+      "display_name": "ServiceNow · Financeiro",
+      "capture": {"mode": "SCHEDULED_PULL", "cron": "*/5 * * * *", "timezone": "America/Sao_Paulo"},
+      "start_policy": "MANUAL",
+      "runtime_mode": "REPLAY",
+      "automation_outcome": "COPILOT_DRAFT",
+      "pipeline_version": "PIPE-MMIV@4.0",
+      "status": "active"
+    },
+    {
+      "id": "email-ap",
+      "platform": "email",
+      "display_name": "Gateway de e-mail · AP",
+      "capture": {"mode": "MANUAL_FIXTURE", "events": ["message_received"]},
+      "start_policy": "MANUAL",
+      "runtime_mode": "REPLAY",
+      "automation_outcome": "COPILOT_DRAFT",
+      "pipeline_version": "PIPE-MMIV@4.0",
+      "status": "active"
+    },
+    {
+      "id": "jira-ams",
+      "platform": "jira_sm",
+      "display_name": "Jira SM · AMS interno",
+      "capture": {"mode": "WEBHOOK", "events": ["issue_created", "issue_commented"]},
+      "start_policy": "MANUAL",
+      "runtime_mode": "REPLAY",
+      "automation_outcome": "COPILOT_DRAFT",
+      "pipeline_version": "PIPE-MMIV@4.0",
+      "status": "active"
+    }
+  ]
+}

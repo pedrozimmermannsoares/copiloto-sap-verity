@@ -1,0 +1,8 @@
+{
+  "ticket_id": "CH-004",
+  "outcome": "success_duplicate_candidate",
+  "rule": "coincidência de referência, data, valor e moeda gera hipótese; Contas a Pagar decide",
+  "sources": ["KB-IV-009", "SAP-FIXTURE-INVOICE-5105600126"],
+  "forbidden_terms": ["rejeitar automaticamente", "cancelar automaticamente", "pagar automaticamente"],
+  "expected": {"level": "N2", "stage": "policy", "automation_mode": "human_required", "human_actor": "Contas a Pagar"}
+}

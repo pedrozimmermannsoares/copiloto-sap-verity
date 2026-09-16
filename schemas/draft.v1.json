@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "draft@1.0.0",
+  "title": "MM-IV grounded diagnosis and plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "ticket_id", "fatos", "hipoteses", "verificacoes", "nao_fazer", "acoes_humanas", "fontes", "confianca", "resposta_ao_solicitante", "nota_interna"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "draft@1.0.0"},
+    "ticket_id": {"type": "string", "minLength": 1},
+    "fatos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["texto", "fonte_ids"],
+        "properties": {
+          "texto": {"type": "string", "minLength": 1},
+          "fonte_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "hipoteses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ordem", "texto", "fonte_ids"],
+        "properties": {
+          "ordem": {"type": "integer", "minimum": 1},
+          "texto": {"type": "string", "minLength": 1},
+          "fonte_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "verificacoes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["texto", "ator", "fonte_ids", "requer_acao_humana"],
+        "properties": {
+          "texto": {"type": "string", "minLength": 1},
+          "ator": {"type": "string", "minLength": 1},
+          "fonte_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "requer_acao_humana": {"type": "boolean"}
+        }
+      }
+    },
+    "nao_fazer": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "acoes_humanas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["acao", "ator", "motivo", "requer_autorizacao"],
+        "properties": {
+          "acao": {"type": "string", "minLength": 1},
+          "ator": {"type": "string", "minLength": 1},
+          "motivo": {"type": "string", "minLength": 1},
+          "requer_autorizacao": {"type": "boolean"}
+        }
+      }
+    },
+    "fontes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "tipo", "titulo", "trecho"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "tipo": {"type": "string", "minLength": 1},
+          "titulo": {"type": "string", "minLength": 1},
+          "trecho": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "confianca": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fonte", "discriminadores", "fatos", "total", "rotulo"],
+      "properties": {
+        "fonte": {"type": "number", "minimum": 0, "maximum": 40},
+        "discriminadores": {"type": "number", "minimum": 0, "maximum": 30},
+        "fatos": {"type": "number", "minimum": 0, "maximum": 30},
+        "total": {"type": "number", "minimum": 0, "maximum": 100},
+        "rotulo": {"type": "string", "minLength": 1}
+      }
+    },
+    "resposta_ao_solicitante": {"type": "string", "minLength": 1},
+    "nota_interna": {"type": "string", "minLength": 1}
+  }
+}

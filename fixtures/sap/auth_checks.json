@@ -1,0 +1,8 @@
+{
+  "fixture_type": "sap_auth_checks",
+  "release": "S/4HANA [VERIFICAR]",
+  "records": [
+    {"user": "MSILVA", "activity": "release_blocked_invoice", "source_id": "SAP-FIXTURE-AUTH-MSILVA-release_blocked_invoice", "allowed": false, "observed": "consulta permitida; liberação não permitida", "authorization_detail": "[VERIFICAR]"},
+    {"user": "APROVADOR_MM", "activity": "release_blocked_invoice", "source_id": "SAP-FIXTURE-AUTH-APROVADOR_MM-release_blocked_invoice", "allowed": true, "observed": "atividade disponível no fixture", "authorization_detail": "[VERIFICAR]"}
+  ]
+}

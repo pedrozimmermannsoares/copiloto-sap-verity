@@ -1,0 +1,45 @@
+# Contrato mínimo de completude para a PoC MM-IV.
+# Valores técnicos não confirmados permanecem [VERIFICAR].
+process: MM-IV
+release: "S/4HANA [VERIFICAR]"
+symptoms:
+  invoice_price_variance_block:
+    canonical_label: "bloqueio por desvio de preço"
+    required:
+      - transaction
+      - canonical_symptom
+      - release
+      - currency
+      - tolerance_key
+      - order_type
+      - gr_based_iv
+      - goods_receipt_status
+      - organizational_scope
+  invoice_quantity_variance:
+    canonical_label: "quantidade faturada maior que a recebida"
+    required:
+      - transaction
+      - canonical_symptom
+      - release
+      - purchase_order
+      - invoice
+      - goods_receipt_status
+  missing_goods_receipt:
+    canonical_label: "fatura sem entrada de mercadoria"
+    required:
+      - transaction
+      - canonical_symptom
+      - release
+      - purchase_order
+      - gr_based_iv
+      - goods_receipt_status
+  duplicate_invoice:
+    canonical_label: "possível fatura duplicada"
+    required:
+      - transaction
+      - canonical_symptom
+      - release
+      - invoice_reference
+      - invoice_date
+      - amount
+      - currency

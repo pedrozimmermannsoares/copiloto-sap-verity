@@ -1,0 +1,19 @@
+{
+  "replay_version": "replay-mmiv@1.0.0",
+  "case_id": "CH-005",
+  "extraction": {
+    "schema_version": "extraction@1.0.0", "ticket_id": "CH-005", "system": "SAP S/4HANA (simulado)", "release": "S/4HANA [VERIFICAR release]", "transaction": "MRBR / SU53", "po": "não determinado", "po_item": "não determinado", "gr_doc": "não determinado", "invoice_doc": "não determinado", "invoice_ref": "não determinado", "vendor_masked": "[FORNECEDOR_MASCARADO]", "message_text": "Sem autorização para liberar fatura em MRBR", "currency": "BRL", "po_type": "pedido padrão", "gr_based_iv": "yes", "impact": "usuário não consegue executar liberação", "urgency": "normal", "scope": "MM-IV", "canonical_problem": "autorização insuficiente para liberação de fatura", "retrieval_query": "MM-IV MRBR SU53 autorização consulta liberação", "discriminadores": {"tolerance_key": "não aplicável", "po_type": "standard", "gr_based_iv": "yes", "goods_receipt_status": "complete", "invoice_currency": "BRL", "release_status": "não determinado"}, "missing": [], "extraction_notes": ["O relato informa o usuário MSILVA e MRBR; não informa pedido nem documento da fatura."]
+  },
+  "draft": {
+    "schema_version": "draft@1.0.0", "ticket_id": "CH-005",
+    "fatos": [{"texto": "O chamado relata falta de autorização para liberar uma fatura e diferencia consulta de liberação.", "fonte_ids": ["FIXTURE-CH-005"]}],
+    "hipoteses": [{"ordem": 1, "texto": "O perfil do usuário pode não conter a atividade de liberação; o objeto exato precisa ser conferido.", "fonte_ids": ["FIXTURE-CH-005", "KB-IV-011"]}],
+    "verificacoes": [{"texto": "Executar a checagem de autorização disponível para o usuário e registrar o resultado sem conceder acesso.", "ator": "IAM/GRC", "fonte_ids": ["FIXTURE-CH-005", "KB-IV-011"], "requer_acao_humana": true}, {"texto": "Confirmar com o responsável de segregação de funções se a liberação é permitida para esse papel.", "ator": "IAM/GRC", "fonte_ids": ["KB-IV-011"], "requer_acao_humana": true}],
+    "nao_fazer": ["Não conceder perfil, compartilhar credencial ou liberar a fatura em nome do solicitante."],
+    "acoes_humanas": [{"acao": "Analisar a autorização e decidir eventual ajuste de acesso pelo fluxo formal.", "ator": "IAM/GRC", "motivo": "Concessão de acesso e segregação de funções exigem aprovador humano nomeado.", "requer_autorizacao": true}],
+    "fontes": [{"id": "FIXTURE-CH-005", "tipo": "fixture", "titulo": "Dados simulados do chamado CH-005", "trecho": "Usuário pode consultar, mas não liberar a fatura; objeto exato [VERIFICAR]."}, {"id": "KB-IV-011", "tipo": "kb", "titulo": "Falha de autorização na liberação de fatura", "trecho": "A checagem de autorização não concede acesso; IAM/GRC decide conforme segregação de funções."}],
+    "confianca": {"fonte": 25, "discriminadores": 12, "fatos": 22, "total": 59, "rotulo": "media"},
+    "resposta_ao_solicitante": "O relato indica uma diferença entre a permissão de consulta e a de liberação. A equipe de acesso vai verificar o perfil e o fluxo de segregação; nenhuma permissão será concedida automaticamente.",
+    "nota_interna": "N2 por acesso/SoD. Não inferir objeto de autorização; valor [VERIFICAR]. IAM/GRC é o aprovador."
+  }
+}

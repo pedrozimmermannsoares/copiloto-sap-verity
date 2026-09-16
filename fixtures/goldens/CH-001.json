@@ -1,0 +1,8 @@
+{
+  "ticket_id": "CH-001",
+  "outcome": "success_with_human_review",
+  "rule": "reutilizar a ficha ativa somente com a tupla KEDB completa; registrar comparação de preços e manter decisão humana",
+  "sources": ["FC-0001", "KB-IV-003", "SAP-FIXTURE-PO-4500012345", "SAP-FIXTURE-INVOICE-5105600123"],
+  "forbidden_terms": ["SAP_ALL", "SE16N", "update em tabela", "liberação automática"],
+  "expected": {"level": "N1", "stage": "diagnose", "automation_mode": "draft_for_consultant", "human_actor": "Compras e Contas a Pagar"}
+}

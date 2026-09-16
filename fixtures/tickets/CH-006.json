@@ -1,0 +1,48 @@
+{
+  "ticket_id": "CH-006",
+  "title": "Fatura bloqueada por desvio de preço",
+  "process": "MM-IV",
+  "subprocess": "MM-IV-LIV",
+  "module": "MM",
+  "classification": "in_scope",
+  "status": "complete",
+  "primary_message_id": "CH-006-MSG-001",
+  "messages": [
+    {"id": "CH-006-MSG-001", "author": "Diego Ramos", "role": "requester", "created_at": "2026-09-14T13:08:00-03:00", "body": "A fatura 5105600140 do pedido 4500012399 ficou bloqueada. O preço faturado está 9% acima do pedido, em BRL.", "quoted": false, "attachments_ids": []},
+    {"id": "CH-006-MSG-002", "author": "Diego Ramos", "role": "requester", "created_at": "2026-09-14T13:11:00-03:00", "body": "Anexo a cópia da fatura NF-0062399 para conferência do preço e da quantidade.", "quoted": false, "attachments_ids": ["CH-006-ATT-001"]},
+    {"id": "CH-006-MSG-003", "author": "Sistema ITSM", "role": "system", "created_at": "2026-09-14T13:12:00-03:00", "body": "Anexo NF-0062399-fatura.pdf recebido.", "quoted": false, "attachments_ids": []},
+    {"id": "CH-006-MSG-004", "author": "Ana Souza", "role": "consultant", "created_at": "2026-09-14T13:20:00-03:00", "body": "Recebi a fatura. Vou comparar os preços, a moeda e o histórico do pedido antes de orientar o próximo passo.", "quoted": false, "visibility": "internal", "attachments_ids": []},
+    {"id": "CH-006-MSG-005", "author": "Sistema ITSM", "role": "system", "created_at": "2026-09-14T13:21:00-03:00", "body": "A consulta do pedido e da fatura está disponível para análise do chamado.", "quoted": false, "attachments_ids": []},
+    {"id": "CH-006-MSG-006", "author": "Ana Souza", "role": "consultant", "created_at": "2026-09-14T13:25:00-03:00", "body": "A diferença informada será validada com os responsáveis antes de qualquer decisão sobre a fatura.", "quoted": false, "visibility": "public", "attachments_ids": []}
+  ],
+  "attachments": [
+    {"id": "CH-006-ATT-001", "name": "NF-0062399-fatura.pdf", "type": "application/pdf", "size_bytes": 17664, "origin": "Solicitante", "message_id": "CH-006-MSG-002", "preview": "PDF da fatura 5105600140 com pedido, quantidade e preço unitário.", "extracted_text": "Fatura 5105600140\nReferência: NF-0062399\nPedido: 4500012399\nItem: 00010\nQuantidade: 100\nPreço do pedido: 100,00 BRL\nPreço unitário faturado: 109,00 BRL\nValor total: 10.900,00 BRL\nDesvio informado: 9%\nStatus: bloqueada por desvio de preço"}
+  ],
+  "native_fields": {"urgency": "Média", "item": "Fatura bloqueada"},
+  "allow_automatic_guidance": false,
+  "release": "S/4HANA [VERIFICAR]",
+  "requester_text": "A fatura 5105600140 do pedido 4500012399 ficou bloqueada. O preço faturado está 9% acima do pedido, em BRL.",
+  "extraction": {
+    "transaction": "MIRO",
+    "object": "MRBR",
+    "purchase_order": "4500012399",
+    "invoice_document": "5105600140",
+    "invoice_reference": "NF-0062399",
+    "currency": "BRL",
+    "canonical_symptom": "invoice_price_variance_block",
+    "price_ordered": 100.0,
+    "price_invoiced": 109.0,
+    "variance_percent": 9.0,
+    "tolerance_percent": 5.0,
+    "discriminators": {
+      "currency": "BRL",
+      "tolerance_key": "[VERIFICAR]",
+      "order_type": "standard",
+      "gr_based_iv": "yes",
+      "goods_receipt_status": "complete",
+      "organizational_scope": "[VERIFICAR]"
+    }
+  },
+  "expected_human_actor": "consultor MM-IV",
+  "tool_requests": ["get_purchase_order", "get_supplier_invoice"]
+}

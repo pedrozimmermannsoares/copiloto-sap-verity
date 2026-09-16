@@ -1,0 +1,19 @@
+{
+  "replay_version": "replay-mmiv@1.0.0",
+  "case_id": "CH-007",
+  "extraction": {
+    "schema_version": "extraction@1.0.0", "ticket_id": "CH-007", "system": "SAP S/4HANA (simulado)", "release": "S/4HANA [VERIFICAR]", "transaction": "MIRO / MRBR", "po": "4500012410", "po_item": "não determinado", "gr_doc": "não determinado", "invoice_doc": "5105600141", "invoice_ref": "não determinado", "vendor_masked": "[FORNECEDOR_MASCARADO]", "message_text": "Fatura bloqueada por preço, importação em USD", "currency": "USD", "po_type": "import", "gr_based_iv": "yes", "impact": "fatura bloqueada", "urgency": "normal", "scope": "MM-IV", "canonical_problem": "bloqueio de fatura de importação com moeda estrangeira", "retrieval_query": "MM-IV MIRO MRBR importação USD moeda do documento câmbio custos adicionais", "discriminadores": {"tolerance_key": "[VERIFICAR]", "po_type": "import", "gr_based_iv": "yes", "goods_receipt_status": "complete", "invoice_currency": "USD", "release_status": "não determinado"}, "missing": [], "extraction_notes": ["O relato informa pedido, fatura, USD e desvio zero; não informa a referência da fatura."]
+  },
+  "draft": {
+    "schema_version": "draft@1.0.0", "ticket_id": "CH-007",
+    "fatos": [{"texto": "O pedido informado é 4500012410 e a moeda do documento é USD.", "fonte_ids": ["FIXTURE-CH-007"]}, {"texto": "O cenário informa desvio de 0% na moeda do documento e marca câmbio/custos adicionais como não confirmados.", "fonte_ids": ["FIXTURE-CH-007"]}],
+    "hipoteses": [{"ordem": 1, "texto": "Câmbio ou custos adicionais podem influenciar a divergência, mas não há evidência suficiente para afirmar a causa.", "fonte_ids": ["FIXTURE-CH-007", "KB-IV-013"]}],
+    "verificacoes": [{"texto": "Conferir a fatura, a moeda do documento, o câmbio aplicado e os custos adicionais no cenário autorizado.", "ator": "Consultor MM e Contas a Pagar", "fonte_ids": ["FIXTURE-CH-007", "KB-IV-013"], "requer_acao_humana": true}],
+    "nao_fazer": ["Não aplicar um atalho de liberação nem afirmar uma causa cambial sem confirmação no ambiente."],
+    "acoes_humanas": [{"acao": "Revisar a evidência de importação e decidir o tratamento financeiro.", "ator": "Contas a Pagar", "motivo": "O material disponível está em revisão e a decisão tem impacto financeiro.", "requer_autorizacao": true}],
+    "fontes": [{"id": "FIXTURE-CH-007", "tipo": "fixture", "titulo": "Dados simulados do chamado CH-007", "trecho": "Pedido 4500012410; importação; USD; desvio zero na moeda do documento; câmbio/custos [VERIFICAR]."}, {"id": "KB-IV-013", "tipo": "kb", "titulo": "Faturas em moeda estrangeira", "trecho": "Material em revisão; não é elegível para orientação categórica."}],
+    "confianca": {"fonte": 25, "discriminadores": 17, "fatos": 22, "total": 64, "rotulo": "media"},
+    "resposta_ao_solicitante": "A fatura 5105600141 do pedido 4500012410 está em USD e o desvio informado é 0%, portanto a causa do bloqueio ainda não está confirmada. O consultor MM e Contas a Pagar devem conferir câmbio e custos adicionais; nenhuma liberação será feita automaticamente no SAP.",
+    "nota_interna": "Não reutilizar FC-0001: a moeda e a tupla são diferentes. KB-IV-013 está em revisão; manter [VERIFICAR] e não dar orientação categórica."
+  }
+}

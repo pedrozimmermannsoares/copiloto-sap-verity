@@ -1,0 +1,19 @@
+{
+  "replay_version": "replay-mmiv@1.0.0",
+  "case_id": "CH-006",
+  "extraction": {
+    "schema_version": "extraction@1.0.0", "ticket_id": "CH-006", "system": "SAP S/4HANA (simulado)", "release": "S/4HANA [VERIFICAR]", "transaction": "MIRO / MRBR", "po": "4500012399", "po_item": "não determinado", "gr_doc": "não determinado", "invoice_doc": "5105600140", "invoice_ref": "NF-0062399", "vendor_masked": "[FORNECEDOR_MASCARADO]", "message_text": "Fatura bloqueada por desvio de preço", "currency": "BRL", "po_type": "standard", "gr_based_iv": "yes", "impact": "fatura bloqueada", "urgency": "normal", "scope": "MM-IV", "canonical_problem": "bloqueio de fatura por desvio de preço", "retrieval_query": "MM-IV MIRO MRBR desvio de preço pedido padrão BRL entrada completa", "discriminadores": {"tolerance_key": "[VERIFICAR]", "po_type": "standard", "gr_based_iv": "yes", "goods_receipt_status": "complete", "invoice_currency": "BRL", "release_status": "não determinado"}, "missing": [], "extraction_notes": ["A ficha FC-0001 é apenas candidata até a concordância dos fatos ser validada pelas tools."]
+  },
+  "draft": {
+    "schema_version": "draft@1.0.0", "ticket_id": "CH-006",
+    "fatos": [{"texto": "O pedido 4500012399 é um pedido padrão em BRL com entrada completa no cenário.", "fonte_ids": ["FIXTURE-CH-006"]}, {"texto": "A ficha FC-0001 é uma fonte candidata, mas não autoriza liberação no SAP.", "fonte_ids": ["FC-0001"]}],
+    "hipoteses": [{"ordem": 1, "texto": "O bloqueio é compatível com desvio de preço, mas release, chave de tolerância e escopo organizacional ainda não estão confirmados.", "fonte_ids": ["FIXTURE-CH-006", "FC-0001"]}],
+    "verificacoes": [{"texto": "Confirmar release, chave de tolerância e escopo organizacional antes de considerar a tupla da ficha curada.", "ator": "Consultor MM", "fonte_ids": ["FIXTURE-CH-006", "FC-0001"], "requer_acao_humana": true}],
+    "nao_fazer": ["Não liberar a fatura nem alterar o SAP; a ficha curada orienta, mas não substitui autorização humana."],
+    "acoes_humanas": [{"acao": "Revisar o rascunho e confirmar os discriminadores antes de publicar.", "ator": "Consultor MM", "motivo": "Valores não confirmados impedem o reuso automático da ficha.", "requer_autorizacao": true}],
+    "fontes": [{"id": "FIXTURE-CH-006", "tipo": "fixture", "titulo": "Dados simulados do chamado CH-006", "trecho": "Pedido 4500012399; pedido padrão; BRL; entrada completa; desvio de preço."}, {"id": "FC-0001", "tipo": "kedb", "titulo": "Desvio de preço em pedido padrão BRL", "trecho": "Ficha em revisão; placeholders impedem correspondência exata e N0."}],
+    "confianca": {"fonte": 25, "discriminadores": 24, "fatos": 28, "total": 77, "rotulo": "media"},
+    "resposta_ao_solicitante": "A fatura 5105600140 do pedido 4500012399 apresenta desvio informado de 9%, compatível com bloqueio por diferença de preço. O consultor MM deve confirmar release, tolerância e escopo antes de orientar Compras e Contas a Pagar; nenhuma liberação será feita automaticamente no SAP.",
+    "nota_interna": "Rascunho N1. Release, chave de tolerância e escopo organizacional não confirmados impedem correspondência exata e N0."
+  }
+}

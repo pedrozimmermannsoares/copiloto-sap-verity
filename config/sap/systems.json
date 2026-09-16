@@ -1,0 +1,55 @@
+{
+  "version": "sap-client-systems@1.0",
+  "connections": [
+    {
+      "client_id": "orion",
+      "client_name": "Cliente Orion",
+      "integration_id": "servicenow-orion",
+      "sap_system_id": "SAP-ORION-S4",
+      "tenant_id": "demo-orion",
+      "destination_ref": "fixtures/sap",
+      "credential_ref": null,
+      "status": "fixture_demo",
+      "access_mode": "READ_ONLY"
+    },
+    {
+      "client_id": "financeiro-demo",
+      "client_name": "Financeiro",
+      "integration_id": "servicenow-finance",
+      "sap_system_id": "SAP-FIN-S4",
+      "tenant_id": "demo-financeiro",
+      "destination_ref": "fixtures/sap",
+      "credential_ref": null,
+      "status": "fixture_demo",
+      "access_mode": "READ_ONLY"
+    },
+    {
+      "client_id": "ams-interno",
+      "client_name": "AMS interno",
+      "integration_id": "jira-ams",
+      "sap_system_id": "SAP-AMS-S4",
+      "tenant_id": "demo-ams",
+      "destination_ref": "fixtures/sap",
+      "credential_ref": null,
+      "status": "fixture_demo",
+      "access_mode": "READ_ONLY"
+    },
+    {
+      "client_id": "ap-email",
+      "client_name": "Contas a Pagar",
+      "integration_id": "email-ap",
+      "sap_system_id": null,
+      "tenant_id": null,
+      "destination_ref": null,
+      "credential_ref": null,
+      "status": "no_access",
+      "access_mode": "NONE"
+    }
+  ],
+  "policy": {
+    "no_access": "Do not call SAP tools. Use the ticket and attachments only; request a document identifier or consultant evidence when required.",
+    "read_only_pending": "Do not call SAP tools until the read-only destination and credential reference are approved.",
+    "fixture_demo": "Call only the synthetic read-only fixture tools.",
+    "connected_read_only": "Call only catalogued read-only tools through the configured destination."
+  }
+}

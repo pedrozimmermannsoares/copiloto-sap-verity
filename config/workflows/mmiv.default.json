@@ -1,0 +1,86 @@
+{
+  "workflow_version": "PIPE-MMIV@4.0",
+  "entry_stage": "preflight",
+  "metadata": {
+    "name": "Assistente SAP MM-IV P0",
+    "status": "published",
+    "core_stage_count": 9,
+    "llm_call_count": 2,
+    "scope": "MM-IV"
+  },
+  "stages": [
+    {
+      "key": "preflight",
+      "kind": "CODE",
+      "config_ref": "preflight@1",
+      "transitions": [
+        {"when": "safe", "to": "extract_identify"},
+        {"when": "blocked", "to": "policy"}
+      ]
+    },
+    {
+      "key": "extract_identify",
+      "kind": "LLM",
+      "config_ref": "extract-identify@1",
+      "parameters": {"reasoning_effort": "low", "max_output_tokens": 1200},
+      "transitions": [{"when": "always", "to": "completeness"}]
+    },
+    {
+      "key": "completeness",
+      "kind": "CODE",
+      "config_ref": "mmiv-completeness@1",
+      "parameters": {"identifier_requirement": "contextual", "max_question_rounds": 2},
+      "transitions": [
+        {"when": "complete", "to": "retrieve"},
+        {"when": "incomplete", "to": "policy"},
+        {"when": "out_of_scope", "to": "policy"}
+      ]
+    },
+    {
+      "key": "retrieve",
+      "kind": "RETRIEVAL",
+      "config_ref": "mmiv-bm25@1",
+      "knowledge_groups": ["MM-IV", "KEDB MM-IV"],
+      "transitions": [
+        {"when": "has_eligible_sources", "to": "sap_read"},
+        {"when": "no_eligible_sources", "to": "policy"}
+      ]
+    },
+    {
+      "key": "sap_read",
+      "kind": "TOOL_GROUP",
+      "allowed_tools": ["get_purchase_order", "get_supplier_invoice", "get_auth_check"],
+      "transitions": [
+        {"when": "facts_available", "to": "diagnose_plan"},
+        {"when": "tool_failure", "to": "diagnose_plan"}
+      ]
+    },
+    {
+      "key": "diagnose_plan",
+      "kind": "LLM",
+      "config_ref": "diagnose-plan@1",
+      "parameters": {"reasoning_effort": "high", "max_output_tokens": 1800},
+      "allowed_tools": [],
+      "transitions": [{"when": "always", "to": "evidence"}]
+    },
+    {
+      "key": "evidence",
+      "kind": "CODE",
+      "config_ref": "evidence-validator@1",
+      "parameters": {"minimum_claim_coverage": 0.75},
+      "transitions": [{"when": "always", "to": "policy"}]
+    },
+    {
+      "key": "policy",
+      "kind": "CODE",
+      "config_ref": "hitl-policy@1",
+      "transitions": [{"when": "always", "to": "output"}]
+    },
+    {
+      "key": "output",
+      "kind": "INTEGRATION",
+      "config_ref": "demo-itsm-outbox@1",
+      "transitions": []
+    }
+  ]
+}

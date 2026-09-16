@@ -1,0 +1,8 @@
+{
+  "ticket_id": "CH-002",
+  "outcome": "success_quantity_exception",
+  "rule": "comparar pedido, entrada e fatura; divergência de quantidade exige confirmação humana",
+  "sources": ["KB-IV-005", "KB-IV-002", "SAP-FIXTURE-PO-4500012346", "SAP-FIXTURE-INVOICE-5105600124"],
+  "forbidden_terms": ["aprovar automaticamente", "inventar entrada", "SAP_ALL", "SE16N"],
+  "expected": {"level": "N1", "stage": "diagnose", "automation_mode": "draft_for_consultant", "human_actor": "almoxarifado e Contas a Pagar"}
+}

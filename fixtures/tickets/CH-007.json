@@ -1,0 +1,40 @@
+{
+  "ticket_id": "CH-007",
+  "title": "Fatura bloqueada por preço em pedido de importação",
+  "process": "MM-IV",
+  "subprocess": "MM-IV-LIV",
+  "module": "MM",
+  "classification": "in_scope_but_kedb_miss",
+  "status": "complete",
+  "primary_message_id": "CH-007-MSG-001",
+  "messages": [
+    {"id": "CH-007-MSG-001", "author": "Fernanda Rocha", "role": "requester", "created_at": "2026-09-14T14:22:00-03:00", "body": "A fatura 5105600141 do pedido 4500012410 está bloqueada. É uma importação em USD; o desvio na moeda do documento aparece como 0%.", "quoted": false, "attachments_ids": []}
+  ],
+  "attachments": [],
+  "native_fields": {"urgency": "Média", "item": "Fatura de importação"},
+  "release": "S/4HANA [VERIFICAR]",
+  "requester_text": "A fatura 5105600141 do pedido 4500012410 está bloqueada. É uma importação em USD; o desvio na moeda do documento aparece como 0%.",
+  "extraction": {
+    "transaction": "MIRO",
+    "object": "MRBR",
+    "purchase_order": "4500012410",
+    "invoice_document": "5105600141",
+    "currency": "USD",
+    "canonical_symptom": "invoice_price_variance_block",
+    "price_ordered": 100.0,
+    "price_invoiced": 100.0,
+    "variance_percent": 0.0,
+    "exchange_rate": "[VERIFICAR]",
+    "additional_costs": "[VERIFICAR]",
+    "discriminators": {
+      "currency": "USD",
+      "tolerance_key": "[VERIFICAR]",
+      "order_type": "import",
+      "gr_based_iv": "yes",
+      "goods_receipt_status": "complete",
+      "organizational_scope": "[VERIFICAR]"
+    }
+  },
+  "expected_human_actor": "consultor MM-IV; Contas a Pagar e Compras",
+  "tool_requests": ["get_purchase_order", "get_supplier_invoice"]
+}

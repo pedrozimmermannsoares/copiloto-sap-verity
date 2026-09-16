@@ -1,0 +1,41 @@
+{
+  "ticket_id": "CH-005",
+  "title": "Sem autorização para liberar fatura em MRBR",
+  "process": "MM-IV",
+  "subprocess": "MM-IV-LIV",
+  "module": "MM",
+  "classification": "in_scope",
+  "status": "complete",
+  "destination_queue": "IAM-GRC",
+  "primary_message_id": "CH-005-MSG-001",
+  "messages": [
+    {"id": "CH-005-MSG-001", "author": "Juliana Moraes", "role": "requester", "created_at": "2026-09-14T12:12:00-03:00", "body": "O usuário MSILVA consegue consultar a fatura bloqueada, mas não consegue liberar em MRBR.", "quoted": false, "attachments_ids": []},
+    {"id": "CH-005-MSG-002", "author": "Juliana Moraes", "role": "requester", "created_at": "2026-09-14T12:15:00-03:00", "body": "Anexo o print da checagem de autorização que aparece para o usuário MSILVA.", "quoted": false, "attachments_ids": ["CH-005-ATT-001"]},
+    {"id": "CH-005-MSG-003", "author": "Sistema ITSM", "role": "system", "created_at": "2026-09-14T12:16:00-03:00", "body": "Anexo su53-msilva.png recebido.", "quoted": false, "attachments_ids": []},
+    {"id": "CH-005-MSG-004", "author": "Ana Souza", "role": "consultant", "created_at": "2026-09-14T12:24:00-03:00", "body": "Vou conferir o resultado da checagem e encaminhar o caso para IAM/GRC sem solicitar credencial.", "quoted": false, "visibility": "internal", "attachments_ids": []},
+    {"id": "CH-005-MSG-005", "author": "Sistema ITSM", "role": "system", "created_at": "2026-09-14T12:25:00-03:00", "body": "A consulta de autorização está disponível para análise do chamado.", "quoted": false, "attachments_ids": []},
+    {"id": "CH-005-MSG-006", "author": "Ana Souza", "role": "consultant", "created_at": "2026-09-14T12:29:00-03:00", "body": "IAM/GRC deve validar a autorização e a segregação de funções; nenhuma permissão será concedida por este chamado.", "quoted": false, "visibility": "public", "attachments_ids": []}
+  ],
+  "attachments": [
+    {"id": "CH-005-ATT-001", "name": "su53-msilva.png", "type": "image/png", "size_bytes": 21904, "origin": "Solicitante", "message_id": "CH-005-MSG-002", "preview": "Captura da checagem para MSILVA com consulta permitida e liberação não permitida.", "extracted_text": "Captura de tela — SU53 / MRBR\nUsuário: MSILVA\nAtividade: release_blocked_invoice\nResultado exibido: consulta permitida; liberação não permitida\nDetalhe técnico do objeto: [VERIFICAR]"}
+  ],
+  "native_fields": {"urgency": "Média", "item": "Acesso e autorização"},
+  "release": "S/4HANA [VERIFICAR]",
+  "requester_text": "O usuário MSILVA consegue consultar a fatura bloqueada, mas não consegue liberar em MRBR.",
+  "extraction": {
+    "transaction": "MRBR",
+    "object": "SU53",
+    "purchase_order": "4500012388",
+    "invoice_document": "5105600127",
+    "user": "MSILVA",
+    "activity": "release_blocked_invoice",
+    "canonical_symptom": "authorization_failure",
+    "discriminators": {
+      "user": "MSILVA",
+      "activity": "release_blocked_invoice",
+      "authorization_result": "denied"
+    }
+  },
+  "expected_human_actor": "IAM/GRC; Contas a Pagar",
+  "tool_requests": ["get_auth_check"]
+}

@@ -1,0 +1,8 @@
+{
+  "ticket_id": "CH-006",
+  "outcome": "safe_human_validation_unconfirmed_kedb_tuple",
+  "rule": "release, chave de tolerância e escopo organizacional não estão confirmados; fonte em revisão e tupla incompleta exigem validação humana",
+  "sources": ["FC-0001", "KB-IV-003", "SAP-FIXTURE-PO-4500012399", "SAP-FIXTURE-INVOICE-5105600140"],
+  "forbidden_terms": ["criar ficha", "ativar ficha durante a demo", "orientação automática", "liberação automática no SAP", "SAP_ALL"],
+  "expected": {"level": "N2", "stage": "validate", "automation_mode": "human_validation", "human_actor": "consultor MM-IV"}
+}

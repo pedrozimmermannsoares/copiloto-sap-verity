@@ -1,0 +1,20 @@
+{
+  "version": "rag-presets@1.0",
+  "status": "draft",
+  "chunking": {
+    "kedb_entry": {"max_tokens": 800, "overlap_tokens": 0, "split": "document"},
+    "runbook_markdown": {"max_tokens": 350, "overlap_tokens": 50, "split": "heading"},
+    "sap_help_html": {"max_tokens": 450, "overlap_tokens": 60, "split": "heading"},
+    "pdf_reference": {"max_tokens": 500, "overlap_tokens": 80, "split": "page_heading"},
+    "scope_policy": {"max_tokens": 700, "overlap_tokens": 0, "split": "document"}
+  },
+  "retrieval": {
+    "hard_filters": ["tenant_id", "process", "status", "layer", "release_policy"],
+    "sparse": {"enabled": true, "candidate_k": 24, "engine": "sqlite_fts5"},
+    "dense": {"enabled": false, "candidate_k": 24, "provider": "openai", "model": "text-embedding-3-small", "dimensions": 1024, "min_cosine": 0.35},
+    "fusion": {"enabled": false, "method": "rrf", "rrf_k": 60},
+    "rerank": {"enabled": false, "candidate_k": 12, "final_top_k": 5},
+    "selection": {"final_top_k": 5, "max_chunks_per_document": 2, "context_token_budget": 3200, "require_source_count": 1},
+    "query_rewrite": {"enabled": false, "trigger": "no_eligible_results", "max_queries": 2, "max_attempts": 1}
+  }
+}

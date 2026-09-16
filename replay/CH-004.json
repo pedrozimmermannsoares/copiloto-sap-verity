@@ -1,0 +1,19 @@
+{
+  "replay_version": "replay-mmiv@1.0.0",
+  "case_id": "CH-004",
+  "extraction": {
+    "schema_version": "extraction@1.0.0", "ticket_id": "CH-004", "system": "SAP S/4HANA (simulado)", "release": "S/4HANA [VERIFICAR release]", "transaction": "MIRO / MIR7", "po": "não determinado", "po_item": "não determinado", "gr_doc": "não determinado", "invoice_doc": "não determinado", "invoice_ref": "123456", "vendor_masked": "[FORNECEDOR_MASCARADO]", "message_text": "Possível fatura duplicada", "currency": "BRL", "po_type": "pedido padrão", "gr_based_iv": "no", "impact": "risco de duplicidade", "urgency": "alta", "scope": "MM-IV", "canonical_problem": "possível fatura duplicada por mesma referência", "retrieval_query": "MM-IV MIRO MIR7 fatura duplicada referência 123456", "discriminadores": {"tolerance_key": "não aplicável", "po_type": "standard", "gr_based_iv": "no", "goods_receipt_status": "complete", "invoice_currency": "BRL", "release_status": "não determinado"}, "missing": [], "extraction_notes": ["O relato informa somente a referência 123456; pedido e documento da fatura dependem da consulta SAP."]
+  },
+  "draft": {
+    "schema_version": "draft@1.0.0", "ticket_id": "CH-004",
+    "fatos": [{"texto": "A referência informada é NF 123456 e o cenário relata documento anterior com mesma referência, data, valor e moeda.", "fonte_ids": ["FIXTURE-CH-004"]}],
+    "hipoteses": [{"ordem": 1, "texto": "Pode haver duplicidade, mas a confirmação exige comparar os documentos e seus dados completos.", "fonte_ids": ["FIXTURE-CH-004", "KB-IV-009"]}],
+    "verificacoes": [{"texto": "Comparar a referência, data, valor e moeda da fatura atual com o documento anterior.", "ator": "Contas a Pagar", "fonte_ids": ["FIXTURE-CH-004", "KB-IV-009"], "requer_acao_humana": true}, {"texto": "Decidir se a fatura deve ser mantida, rejeitada ou encaminhada conforme o processo financeiro.", "ator": "Contas a Pagar", "fonte_ids": ["KB-IV-009"], "requer_acao_humana": true}],
+    "nao_fazer": ["Não marcar a fatura como duplicada nem rejeitá-la automaticamente."],
+    "acoes_humanas": [{"acao": "Analisar a possível duplicidade e tomar a decisão financeira.", "ator": "Contas a Pagar", "motivo": "Duplicidade é uma decisão financeira e não pode ser concluída pelo copiloto.", "requer_autorizacao": true}],
+    "fontes": [{"id": "FIXTURE-CH-004", "tipo": "fixture", "titulo": "Dados simulados do chamado CH-004", "trecho": "NF 123456; documento anterior com mesma referência, data, valor e moeda."}, {"id": "KB-IV-009", "tipo": "kb", "titulo": "Checagem de possível fatura duplicada", "trecho": "A decisão deve comparar os dados da referência e permanecer com o responsável financeiro."}],
+    "confianca": {"fonte": 25, "discriminadores": 10, "fatos": 22, "total": 57, "rotulo": "media"},
+    "resposta_ao_solicitante": "Há indícios de que a referência da fatura já aparece em outro documento. Contas a Pagar precisa comparar os dados completos e decidir o tratamento.",
+    "nota_interna": "N2: não concluir duplicidade. Faltam pedido, documento, data, valor e moeda completos; decisão financeira humana."
+  }
+}

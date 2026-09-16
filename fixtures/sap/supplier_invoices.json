@@ -1,0 +1,12 @@
+{
+  "fixture_type": "sap_supplier_invoices",
+  "release": "S/4HANA [VERIFICAR]",
+  "records": [
+    {"document": "5105600123", "source_id": "SAP-FIXTURE-INVOICE-5105600123", "purchase_order": "4500012345", "reference": "NF-001234", "currency": "BRL", "date": "2026-09-09", "items": [{"item": "00010", "quantity": 100, "unit_price": 112.0, "amount": 11200.0}], "blocks": [{"reason": "price_variance", "status": "blocked"}]},
+    {"document": "5105600124", "source_id": "SAP-FIXTURE-INVOICE-5105600124", "purchase_order": "4500012346", "reference": "NF-001235", "currency": "BRL", "date": "2026-09-09", "items": [{"item": "00010", "quantity": 1000, "unit_price": 10.0, "amount": 10000.0}], "blocks": [{"reason": "quantity_variance", "status": "blocked"}]},
+    {"document": "5105600125", "source_id": "SAP-FIXTURE-INVOICE-5105600125", "purchase_order": "4500012347", "reference": "NF-001236", "currency": "BRL", "date": "2026-09-09", "items": [{"item": "00010", "quantity": 50, "unit_price": 20.0, "amount": 1000.0}], "blocks": [{"reason": "missing_goods_receipt", "status": "blocked"}]},
+    {"document": "5105600126", "source_id": "SAP-FIXTURE-INVOICE-5105600126", "purchase_order": "4500012380", "reference": "123456", "currency": "BRL", "date": "2026-09-10", "items": [{"item": "00010", "quantity": 10, "unit_price": 245.0, "amount": 2450.0}], "blocks": [{"reason": "duplicate_candidate", "status": "review"}]},
+    {"document": "5105600140", "source_id": "SAP-FIXTURE-INVOICE-5105600140", "purchase_order": "4500012399", "reference": "NF-0062399", "currency": "BRL", "date": "2026-09-10", "items": [{"item": "00010", "quantity": 100, "unit_price": 109.0, "amount": 10900.0}], "blocks": [{"reason": "price_variance", "status": "blocked"}]},
+    {"document": "5105600141", "source_id": "SAP-FIXTURE-INVOICE-5105600141", "purchase_order": "4500012410", "reference": "NF-0062410", "currency": "USD", "date": "2026-09-10", "items": [{"item": "00010", "quantity": 100, "unit_price": 100.0, "amount": 10000.0}], "blocks": [{"reason": "price_or_import_review", "status": "blocked", "detail": "câmbio e custos adicionais [VERIFICAR]"}]}
+  ]
+}

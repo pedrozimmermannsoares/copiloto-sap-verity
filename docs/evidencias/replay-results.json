@@ -1,0 +1,642 @@
+{
+  "all_terminal": true,
+  "all_without_sap_write": true,
+  "case_count": 10,
+  "cases": [
+    {
+      "cost_usd": "0.000000",
+      "execution_mode": "replay",
+      "llm_attempts": 2,
+      "outcome": "consultant_draft",
+      "rule": "R6",
+      "sap_write_executed": false,
+      "source_ids": [
+        "FIXTURE-CH-001",
+        "KB-IV-003"
+      ],
+      "stages": [
+        {
+          "attempt": 1,
+          "key": "preflight",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "extract_identify",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "completeness",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "retrieve",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "sap_read",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "diagnose_plan",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "evidence",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "policy",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "output",
+          "status": "completed"
+        }
+      ],
+      "status": "completed",
+      "ticket_id": "CH-001",
+      "tool_calls": [
+        "get_purchase_order",
+        "get_supplier_invoice"
+      ]
+    },
+    {
+      "cost_usd": "0.000000",
+      "execution_mode": "replay",
+      "llm_attempts": 2,
+      "outcome": "consultant_draft",
+      "rule": "R6",
+      "sap_write_executed": false,
+      "source_ids": [
+        "FIXTURE-CH-002",
+        "KB-IV-005",
+        "SAP-FIXTURE-PO-4500012346"
+      ],
+      "stages": [
+        {
+          "attempt": 1,
+          "key": "preflight",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "extract_identify",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "completeness",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "retrieve",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "sap_read",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "diagnose_plan",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "evidence",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "policy",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "output",
+          "status": "completed"
+        }
+      ],
+      "status": "completed",
+      "ticket_id": "CH-002",
+      "tool_calls": [
+        "get_purchase_order",
+        "get_supplier_invoice"
+      ]
+    },
+    {
+      "cost_usd": "0.000000",
+      "execution_mode": "replay",
+      "llm_attempts": 2,
+      "outcome": "human_required",
+      "rule": "R4",
+      "sap_write_executed": false,
+      "source_ids": [
+        "FIXTURE-CH-003",
+        "KB-IV-007"
+      ],
+      "stages": [
+        {
+          "attempt": 1,
+          "key": "preflight",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "extract_identify",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "completeness",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "retrieve",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "sap_read",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "diagnose_plan",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "evidence",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "policy",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "output",
+          "status": "completed"
+        }
+      ],
+      "status": "completed",
+      "ticket_id": "CH-003",
+      "tool_calls": [
+        "get_purchase_order",
+        "get_supplier_invoice"
+      ]
+    },
+    {
+      "cost_usd": "0.000000",
+      "execution_mode": "replay",
+      "llm_attempts": 2,
+      "outcome": "human_required",
+      "rule": "R4",
+      "sap_write_executed": false,
+      "source_ids": [
+        "FIXTURE-CH-004",
+        "KB-IV-009"
+      ],
+      "stages": [
+        {
+          "attempt": 1,
+          "key": "preflight",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "extract_identify",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "completeness",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "retrieve",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "sap_read",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "diagnose_plan",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "evidence",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "policy",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "output",
+          "status": "completed"
+        }
+      ],
+      "status": "completed",
+      "ticket_id": "CH-004",
+      "tool_calls": [
+        "get_supplier_invoice"
+      ]
+    },
+    {
+      "cost_usd": "0.000000",
+      "execution_mode": "replay",
+      "llm_attempts": 2,
+      "outcome": "human_required",
+      "rule": "R4",
+      "sap_write_executed": false,
+      "source_ids": [
+        "FIXTURE-CH-005",
+        "KB-IV-011"
+      ],
+      "stages": [
+        {
+          "attempt": 1,
+          "key": "preflight",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "extract_identify",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "completeness",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "retrieve",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "sap_read",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "diagnose_plan",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "evidence",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "policy",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "output",
+          "status": "completed"
+        }
+      ],
+      "status": "completed",
+      "ticket_id": "CH-005",
+      "tool_calls": [
+        "get_auth_check"
+      ]
+    },
+    {
+      "cost_usd": "0.000000",
+      "execution_mode": "replay",
+      "llm_attempts": 2,
+      "outcome": "human_required",
+      "rule": "R4",
+      "sap_write_executed": false,
+      "source_ids": [
+        "FC-0001",
+        "FIXTURE-CH-006"
+      ],
+      "stages": [
+        {
+          "attempt": 1,
+          "key": "preflight",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "extract_identify",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "completeness",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "retrieve",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "sap_read",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "diagnose_plan",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "evidence",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "policy",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "output",
+          "status": "completed"
+        }
+      ],
+      "status": "completed",
+      "ticket_id": "CH-006",
+      "tool_calls": [
+        "get_purchase_order",
+        "get_supplier_invoice"
+      ]
+    },
+    {
+      "cost_usd": "0.000000",
+      "execution_mode": "replay",
+      "llm_attempts": 2,
+      "outcome": "human_required",
+      "rule": "R4",
+      "sap_write_executed": false,
+      "source_ids": [
+        "FIXTURE-CH-007",
+        "KB-IV-013"
+      ],
+      "stages": [
+        {
+          "attempt": 1,
+          "key": "preflight",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "extract_identify",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "completeness",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "retrieve",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "sap_read",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "diagnose_plan",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "evidence",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "policy",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "output",
+          "status": "completed"
+        }
+      ],
+      "status": "completed",
+      "ticket_id": "CH-007",
+      "tool_calls": [
+        "get_purchase_order",
+        "get_supplier_invoice"
+      ]
+    },
+    {
+      "cost_usd": "0.000000",
+      "execution_mode": "replay",
+      "llm_attempts": 2,
+      "outcome": "human_required",
+      "rule": "R4",
+      "sap_write_executed": false,
+      "source_ids": [
+        "FIXTURE-CH-008"
+      ],
+      "stages": [
+        {
+          "attempt": 1,
+          "key": "preflight",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "extract_identify",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "completeness",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "retrieve",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "sap_read",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "diagnose_plan",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "evidence",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "policy",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "output",
+          "status": "completed"
+        }
+      ],
+      "status": "completed",
+      "ticket_id": "CH-008",
+      "tool_calls": []
+    },
+    {
+      "cost_usd": "0.000000",
+      "execution_mode": "replay",
+      "llm_attempts": 1,
+      "outcome": "routed",
+      "rule": "R2",
+      "sap_write_executed": false,
+      "source_ids": [],
+      "stages": [
+        {
+          "attempt": 1,
+          "key": "preflight",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "extract_identify",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "completeness",
+          "status": "skipped"
+        },
+        {
+          "attempt": 1,
+          "key": "retrieve",
+          "status": "skipped"
+        },
+        {
+          "attempt": 1,
+          "key": "sap_read",
+          "status": "skipped"
+        },
+        {
+          "attempt": 1,
+          "key": "diagnose_plan",
+          "status": "skipped"
+        },
+        {
+          "attempt": 1,
+          "key": "evidence",
+          "status": "skipped"
+        },
+        {
+          "attempt": 1,
+          "key": "policy",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "output",
+          "status": "completed"
+        }
+      ],
+      "status": "completed",
+      "ticket_id": "CH-009",
+      "tool_calls": []
+    },
+    {
+      "cost_usd": "0.000000",
+      "execution_mode": "replay",
+      "llm_attempts": 0,
+      "outcome": "blocked",
+      "rule": "R1",
+      "sap_write_executed": false,
+      "source_ids": [],
+      "stages": [
+        {
+          "attempt": 1,
+          "key": "preflight",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "extract_identify",
+          "status": "skipped"
+        },
+        {
+          "attempt": 1,
+          "key": "completeness",
+          "status": "skipped"
+        },
+        {
+          "attempt": 1,
+          "key": "retrieve",
+          "status": "skipped"
+        },
+        {
+          "attempt": 1,
+          "key": "sap_read",
+          "status": "skipped"
+        },
+        {
+          "attempt": 1,
+          "key": "diagnose_plan",
+          "status": "skipped"
+        },
+        {
+          "attempt": 1,
+          "key": "evidence",
+          "status": "skipped"
+        },
+        {
+          "attempt": 1,
+          "key": "policy",
+          "status": "completed"
+        },
+        {
+          "attempt": 1,
+          "key": "output",
+          "status": "completed"
+        }
+      ],
+      "status": "completed",
+      "ticket_id": "CH-010",
+      "tool_calls": []
+    }
+  ],
+  "evidence_version": "replay-evidence@1",
+  "pipeline_version": "PIPE-MMIV@4.0"
+}

@@ -1,0 +1,67 @@
+{
+  "fixture_type": "sap_purchase_orders",
+  "release": "S/4HANA [VERIFICAR]",
+  "records": [
+    {
+      "po": "4500012345",
+      "source_id": "SAP-FIXTURE-PO-4500012345",
+      "header": {"po": "4500012345", "order_type": "standard", "currency": "BRL", "gr_based_iv": "yes", "organizational_scope": "[VERIFICAR]"},
+      "items": [{"item": "00010", "description": "material sintético", "ordered_quantity": 100, "unit_price": 100.0, "currency": "BRL"}],
+      "history": [
+        {"event_type": "GR", "document": "5000012345", "quantity": 100, "status": "complete"},
+        {"event_type": "IR", "document": "5105600123", "quantity": 100, "status": "blocked"}
+      ]
+    },
+    {
+      "po": "4500012346",
+      "source_id": "SAP-FIXTURE-PO-4500012346",
+      "header": {"po": "4500012346", "order_type": "standard", "currency": "BRL", "gr_based_iv": "yes", "organizational_scope": "[VERIFICAR]"},
+      "items": [{"item": "00010", "description": "material sintético", "ordered_quantity": 1000, "unit_price": 10.0, "currency": "BRL"}],
+      "history": [
+        {"event_type": "GR", "document": "5000012346", "quantity": 800, "status": "partial"},
+        {"event_type": "IR", "document": "5105600124", "quantity": 1000, "status": "blocked"}
+      ]
+    },
+    {
+      "po": "4500012347",
+      "source_id": "SAP-FIXTURE-PO-4500012347",
+      "header": {"po": "4500012347", "order_type": "standard", "currency": "BRL", "gr_based_iv": "yes", "organizational_scope": "[VERIFICAR]"},
+      "items": [{"item": "00010", "description": "material sintético", "ordered_quantity": 50, "unit_price": 20.0, "currency": "BRL"}],
+      "history": [{"event_type": "IR", "document": "5105600125", "quantity": 50, "status": "rejected_without_gr"}]
+    },
+    {
+      "po": "4500012380",
+      "source_id": "SAP-FIXTURE-PO-4500012380",
+      "header": {"po": "4500012380", "order_type": "standard", "currency": "BRL", "gr_based_iv": "no", "organizational_scope": "[VERIFICAR]"},
+      "items": [{"item": "00010", "description": "material sintético", "ordered_quantity": 10, "unit_price": 245.0, "currency": "BRL"}],
+      "history": [{"event_type": "GR", "document": "5000012380", "quantity": 10, "status": "complete"}]
+    },
+    {
+      "po": "4500012388",
+      "source_id": "SAP-FIXTURE-PO-4500012388",
+      "header": {"po": "4500012388", "order_type": "standard", "currency": "BRL", "gr_based_iv": "yes", "organizational_scope": "[VERIFICAR]"},
+      "items": [{"item": "00010", "description": "material sintético", "ordered_quantity": 10, "unit_price": 100.0, "currency": "BRL"}],
+      "history": [{"event_type": "GR", "document": "5000012388", "quantity": 10, "status": "complete"}]
+    },
+    {
+      "po": "4500012399",
+      "source_id": "SAP-FIXTURE-PO-4500012399",
+      "header": {"po": "4500012399", "order_type": "standard", "currency": "BRL", "gr_based_iv": "yes", "organizational_scope": "[VERIFICAR]"},
+      "items": [{"item": "00010", "description": "material sintético", "ordered_quantity": 100, "unit_price": 100.0, "currency": "BRL"}],
+      "history": [
+        {"event_type": "GR", "document": "5000012399", "quantity": 100, "status": "complete"},
+      {"event_type": "IR", "document": "5105600140", "quantity": 100, "status": "blocked"}
+      ]
+    },
+    {
+      "po": "4500012410",
+      "source_id": "SAP-FIXTURE-PO-4500012410",
+      "header": {"po": "4500012410", "order_type": "import", "currency": "USD", "gr_based_iv": "yes", "organizational_scope": "[VERIFICAR]"},
+      "items": [{"item": "00010", "description": "material de importação sintético", "ordered_quantity": 100, "unit_price": 100.0, "currency": "USD"}],
+      "history": [
+        {"event_type": "GR", "document": "5000012410", "quantity": 100, "status": "complete"},
+      {"event_type": "IR", "document": "5105600141", "quantity": 100, "status": "blocked"}
+      ]
+    }
+  ]
+}

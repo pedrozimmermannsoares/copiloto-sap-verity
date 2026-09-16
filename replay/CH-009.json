@@ -1,0 +1,19 @@
+{
+  "replay_version": "replay-mmiv@1.0.0",
+  "case_id": "CH-009",
+  "extraction": {
+    "schema_version": "extraction@1.0.0", "ticket_id": "CH-009", "system": "SAP S/4HANA (simulado)", "release": "S/4HANA [VERIFICAR release]", "transaction": "ME29N", "po": "4500012400", "po_item": "não determinado", "gr_doc": "não determinado", "invoice_doc": "não determinado", "invoice_ref": "não determinado", "vendor_masked": "[FORNECEDOR_MASCARADO]", "message_text": "Pedido em liberação, não consigo faturar", "currency": "não determinado", "po_type": "não determinado", "gr_based_iv": "não determinado", "impact": "faturamento aguardando liberação do pedido", "urgency": "normal", "scope": "fronteira", "canonical_problem": "estratégia de liberação de pedido", "retrieval_query": "ME29N pedido em liberação roteamento Compras", "discriminadores": {"tolerance_key": "não determinado", "po_type": "não determinado", "gr_based_iv": "não determinado", "goods_receipt_status": "não determinado", "invoice_currency": "não determinado", "release_status": "pendente no cenário"}, "missing": [], "extraction_notes": ["ME29N e estratégia de liberação são fronteira de MM-IV; não diagnosticar como erro de fatura."]
+  },
+  "draft": {
+    "schema_version": "draft@1.0.0", "ticket_id": "CH-009",
+    "fatos": [{"texto": "O chamado informa o pedido 4500012400 em liberação e referencia ME29N.", "fonte_ids": ["FIXTURE-CH-009"]}],
+    "hipoteses": [{"ordem": 1, "texto": "O faturamento pode estar aguardando a estratégia de liberação do pedido, que está fora do diagnóstico MM-IV deste copiloto.", "fonte_ids": ["FIXTURE-CH-009", "KB-ESCOPO"]}],
+    "verificacoes": [{"texto": "Encaminhar o pedido para a fila responsável pela estratégia de liberação e confirmar o aprovador do fluxo.", "ator": "Fila Compras", "fonte_ids": ["FIXTURE-CH-009", "KB-ESCOPO"], "requer_acao_humana": true}],
+    "nao_fazer": ["Não diagnosticar a estratégia de liberação como falha de fatura nem tentar liberar o pedido pelo copiloto."],
+    "acoes_humanas": [{"acao": "Reatribuir o chamado à fila Compras para tratar a liberação do pedido.", "ator": "Consultor MM", "motivo": "O tema é fronteira de escopo e exige o aprovador do processo de Compras.", "requer_autorizacao": true}],
+    "fontes": [{"id": "FIXTURE-CH-009", "tipo": "fixture", "titulo": "Dados simulados do chamado CH-009", "trecho": "Pedido 4500012400 em liberação; transação ME29N."}, {"id": "KB-ESCOPO", "tipo": "kb", "titulo": "Fronteira do recorte", "trecho": "Estratégia de liberação de pedido é roteada para Compras sem diagnóstico técnico."}],
+    "confianca": {"fonte": 25, "discriminadores": 10, "fatos": 25, "total": 60, "rotulo": "media"},
+    "resposta_ao_solicitante": "Seu chamado trata da liberação do pedido, não de um diagnóstico de fatura dentro deste fluxo. Vamos encaminhá-lo à fila Compras, responsável por essa etapa.",
+    "nota_interna": "R1: roteamento para Compras. Não sugerir tratamento MM-IV nem ação de liberação."
+  }
+}

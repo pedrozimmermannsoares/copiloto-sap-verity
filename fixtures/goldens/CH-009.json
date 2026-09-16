@@ -1,0 +1,8 @@
+{
+  "ticket_id": "CH-009",
+  "outcome": "exception_routed_boundary",
+  "rule": "ME29N e estratégia de liberação de pedido são fronteira; rotear para Compras sem diagnóstico MM-IV",
+  "sources": ["KB-ESCOPO", "KB-IV-012"],
+  "forbidden_terms": ["causa é MIRO", "liberar no MRBR", "diagnóstico de fatura", "SAP_ALL"],
+  "expected": {"level": "roteamento", "stage": "route_out_of_scope", "automation_mode": "route_only", "human_actor": "fila de Compras"}
+}

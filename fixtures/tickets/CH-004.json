@@ -1,0 +1,41 @@
+{
+  "ticket_id": "CH-004",
+  "title": "Possível fatura duplicada",
+  "process": "MM-IV",
+  "subprocess": "MM-IV-LIV",
+  "module": "MM",
+  "classification": "in_scope",
+  "status": "complete",
+  "destination_queue": "Contas-a-Pagar",
+  "primary_message_id": "CH-004-MSG-001",
+  "messages": [
+    {"id": "CH-004-MSG-001", "author": "Rafael Nunes", "role": "requester", "created_at": "2026-09-14T11:26:00-03:00", "body": "A referência de NF 123456 parece repetir uma fatura existente com a mesma data, valor e moeda.", "quoted": false, "attachments_ids": []},
+    {"id": "CH-004-MSG-002", "author": "Rafael Nunes", "role": "requester", "created_at": "2026-09-14T11:30:00-03:00", "body": "Anexo o documento para comparação da referência, data, valor e moeda com o registro anterior.", "quoted": false, "attachments_ids": ["CH-004-ATT-001"]},
+    {"id": "CH-004-MSG-003", "author": "Sistema ITSM", "role": "system", "created_at": "2026-09-14T11:31:00-03:00", "body": "Anexo referencia-123456.pdf recebido.", "quoted": false, "attachments_ids": []},
+    {"id": "CH-004-MSG-004", "author": "Ana Souza", "role": "consultant", "created_at": "2026-09-14T11:40:00-03:00", "body": "Nota interna: vou comparar os campos disponíveis com o documento anterior antes de encaminhar uma conclusão financeira.", "quoted": false, "visibility": "internal", "attachments_ids": []},
+    {"id": "CH-004-MSG-005", "author": "Sistema ITSM", "role": "system", "created_at": "2026-09-14T11:41:00-03:00", "body": "A consulta pela referência informada está disponível para análise do chamado.", "quoted": false, "attachments_ids": []},
+    {"id": "CH-004-MSG-006", "author": "Ana Souza", "role": "consultant", "created_at": "2026-09-14T11:45:00-03:00", "body": "Contas a Pagar fará a comparação final e decidirá o tratamento da possível duplicidade.", "quoted": false, "visibility": "public", "attachments_ids": []}
+  ],
+  "attachments": [
+    {"id": "CH-004-ATT-001", "name": "referencia-123456.pdf", "type": "application/pdf", "size_bytes": 16704, "origin": "Solicitante", "message_id": "CH-004-MSG-002", "preview": "PDF recebido com referência fiscal, data, moeda e valor total; sem número de pedido ou documento SAP.", "extracted_text": "Referência: 123456\nData: 10/09/2026\nMoeda: BRL\nQuantidade: 10\nPreço unitário: 245,00 BRL\nValor total: 2.450,00 BRL\nIndicação do solicitante: comparar com documento de mesma referência."}
+  ],
+  "native_fields": {"urgency": "Alta", "item": "Possível duplicidade"},
+  "release": "S/4HANA [VERIFICAR]",
+  "requester_text": "A referência de NF 123456 parece repetir uma fatura existente com a mesma data, valor e moeda.",
+  "extraction": {
+    "transaction": "MIRO",
+    "object": "MIR7",
+    "invoice_reference": "123456",
+    "invoice_date": "2026-09-10",
+    "currency": "BRL",
+    "amount": 2450.0,
+    "canonical_symptom": "duplicate_invoice",
+    "discriminators": {
+      "invoice_reference": "123456",
+      "invoice_date": "2026-09-10",
+      "amount": "2450.00",
+      "currency": "BRL"
+    }
+  },
+  "expected_human_actor": "consultor MM-IV; Contas a Pagar"
+}

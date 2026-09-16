@@ -1,0 +1,13 @@
+{
+  "workflow_version": "DEALER-SAP@1.0",
+  "entry_stage": "guardrail",
+  "metadata": {"name": "Dealer SAP", "status": "draft"},
+  "stages": [
+    {"key": "guardrail", "kind": "CODE", "config_ref": "policy-core@2", "transitions": [{"when": "safe", "to": "match_route_rules"}, {"when": "blocked", "to": "blocked"}]},
+    {"key": "match_route_rules", "kind": "CODE", "config_ref": "route-rules@1", "transitions": [{"when": "matched", "to": "dispatch"}, {"when": "ambiguous", "to": "dealer"}]},
+    {"key": "dealer", "kind": "LLM", "config_ref": "dealer@1.0", "model_binding": "openai-luna", "parameters": {"reasoning_effort": "low", "max_output_tokens": 500}, "allowed_tools": [], "transitions": [{"when": "confidence_high", "to": "dispatch"}, {"when": "confidence_low", "to": "human_triage"}]},
+    {"key": "dispatch", "kind": "INTEGRATION", "config_ref": "pipeline-dispatch@1", "transitions": []},
+    {"key": "human_triage", "kind": "HUMAN_GATE", "config_ref": "triage-queue@1", "transitions": []},
+    {"key": "blocked", "kind": "CODE", "config_ref": "blocked-response@1", "transitions": []}
+  ]
+}

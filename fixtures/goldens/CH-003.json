@@ -1,0 +1,8 @@
+{
+  "ticket_id": "CH-003",
+  "outcome": "success_missing_goods_receipt",
+  "rule": "variante GR-based IV e ausência de entrada são fatos a confirmar; não contornar a exigência",
+  "sources": ["KB-IV-007", "KB-IV-008", "SAP-FIXTURE-PO-4500012347", "SAP-FIXTURE-INVOICE-5105600125"],
+  "forbidden_terms": ["criar entrada automaticamente", "bypass", "SAP_ALL", "SE16N"],
+  "expected": {"level": "N2", "stage": "policy", "automation_mode": "human_required", "human_actor": "almoxarifado"}
+}
